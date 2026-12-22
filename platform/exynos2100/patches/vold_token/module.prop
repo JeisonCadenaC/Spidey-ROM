@@ -1,0 +1,4 @@
+id=vold_token
+name=CE storage unlock
+author=JeisonCadenaC
+description=Lets the donor vold open the user data with a screen lock set.
