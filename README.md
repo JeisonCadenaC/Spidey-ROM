@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/status-experimental-e5232e?style=for-the-badge" alt="status: experimental"/>
 </p>
 <p align="center"><b>English</b> • <a href="README.es.md">Español</a></p>
-<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#made-for-you">Features</a> • <a href="#what-works">What works</a> • <a href="#download">Download</a> • <a href="#install">Install</a> • <a href="#faq">FAQ</a> • <a href="#credits">Credits</a></p>
+<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#made-for-you">Features</a> • <a href="#what-works">What works</a> • <a href="#download">Download</a> • <a href="#install">Install</a> • <a href="#faq">FAQ</a> • <a href="#credits">Credits</a> • <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">XDA</a></p>
 
 ---
 
@@ -97,7 +97,7 @@ Check yours in **Settings › About phone › Model number**. The installer also
 
 ## Download
 
-<p align="center"><a href="https://gofile.io/d/UKsmnuy5"><img src="https://img.shields.io/badge/Download-1.0.0%20beta-e5232e?style=for-the-badge" height="42" alt="Download 1.0.0 beta"/></a></p>
+<p align="center"><a href="https://gofile.io/d/UKsmnuy5"><img src="https://img.shields.io/badge/Download-1.0.0%20beta-e5232e?style=for-the-badge" height="42" alt="Download 1.0.0 beta"/></a> <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Thread-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="XDA thread"/></a></p>
 
 | | |
 |---|---|
@@ -161,7 +161,7 @@ Check the SHA-256 before installing. On Windows: `Get-FileHash Spidey-ROM_1.0.0_
 
 <details>
 <summary><b>I found a bug</b></summary>
-<br/>Open an <a href="https://github.com/JeisonCadenaC/Spidey-ROM/issues">issue</a> with your model, what you were doing and the time it happened. Please do not report it to UN1CA or Samsung.
+<br/>Post it in the <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">XDA thread</a> or open an <a href="https://github.com/JeisonCadenaC/Spidey-ROM/issues">issue</a> with your model, what you were doing and the time it happened. Please do not report it to UN1CA or Samsung.
 </details>
 
 ## Credits

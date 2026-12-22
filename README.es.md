@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/estado-experimental-e5232e?style=for-the-badge" alt="estado: experimental"/>
 </p>
 <p align="center"><a href="README.md">English</a> • <b>Español</b></p>
-<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#hecha-para-ti">Funciones</a> • <a href="#qué-funciona">Qué funciona</a> • <a href="#descarga">Descarga</a> • <a href="#instalación">Instalación</a> • <a href="#preguntas-frecuentes">Preguntas</a> • <a href="#créditos">Créditos</a></p>
+<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#hecha-para-ti">Funciones</a> • <a href="#qué-funciona">Qué funciona</a> • <a href="#descarga">Descarga</a> • <a href="#instalación">Instalación</a> • <a href="#preguntas-frecuentes">Preguntas</a> • <a href="#créditos">Créditos</a> • <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">XDA</a></p>
 
 ---
 
@@ -97,7 +97,7 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 
 ## Descarga
 
-<p align="center"><a href="https://gofile.io/d/UKsmnuy5"><img src="https://img.shields.io/badge/Descargar-1.0.0%20beta-e5232e?style=for-the-badge" height="42" alt="Descargar 1.0.0 beta"/></a></p>
+<p align="center"><a href="https://gofile.io/d/UKsmnuy5"><img src="https://img.shields.io/badge/Descargar-1.0.0%20beta-e5232e?style=for-the-badge" height="42" alt="Descargar 1.0.0 beta"/></a> <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Hilo-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="Hilo en XDA"/></a></p>
 
 | | |
 |---|---|
@@ -161,7 +161,7 @@ Comprueba el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0
 
 <details>
 <summary><b>Encontré un fallo</b></summary>
-<br/>Abre un <a href="https://github.com/JeisonCadenaC/Spidey-ROM/issues">issue</a> con tu modelo, qué estabas haciendo y la hora. Por favor, no lo reportes a UN1CA ni a Samsung.
+<br/>Cuéntalo en el <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">hilo de XDA</a> o abre un <a href="https://github.com/JeisonCadenaC/Spidey-ROM/issues">issue</a> con tu modelo, qué estabas haciendo y la hora. Por favor, no lo reportes a UN1CA ni a Samsung.
 </details>
 
 ## Créditos
