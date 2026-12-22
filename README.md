@@ -1,175 +1,89 @@
-<h1 align="center">
-  <img loading="lazy" src="readme-res/unofficial-un1ca-9810-oneui9-banner.webp" alt="Unofficial UN1CA One UI 9.0 for the Galaxy S9, S9+ and Note9"/>
-</h1>
 <p align="center">
-  <a href="LICENSE"><img loading="lazy" src="https://img.shields.io/github/license/Eend15/Unofficial-Un1ca-9810?style=for-the-badge&logo=github"/></a>
-  <a href="https://github.com/Eend15/Unofficial-Un1ca-9810/commits/Seventeen"><img loading="lazy" src="https://img.shields.io/github/last-commit/Eend15/Unofficial-Un1ca-9810/Seventeen?style=for-the-badge"/></a>
-  <a href="https://github.com/Eend15/Unofficial-Un1ca-9810/stargazers"><img loading="lazy" src="https://img.shields.io/github/stars/Eend15/Unofficial-Un1ca-9810?style=for-the-badge"/></a>
-  <img loading="lazy" src="https://img.shields.io/badge/Android-17-3DDC84?style=for-the-badge&logo=android&logoColor=white"/>
-  <img loading="lazy" src="https://img.shields.io/badge/One%20UI-9.0-1428A0?style=for-the-badge&logo=samsung&logoColor=white"/>
+  <img loading="lazy" src="readme-res/spidey-rom-boot.webp" width="260" alt="Spidey-ROM boot animation: a red spider, the name Spidey ROM and Powered by JeisonCadenaC"/>
 </p>
-<p align="center">One UI 9.0 (Android 17) for the Exynos Galaxy S9, S9+ and Note9, built with the UN1CA build system.</p>
-
-<p align="center">
-  <a href="https://t.me/+sE1dIX31j5w1OWRk">💬 Telegram</a>
-  •
-  <a href="https://github.com/Eend15/Unofficial-Un1ca-9810/issues">🐞 Issues</a>
-</p>
-
-# What is Unofficial UN1CA 9810?
-Unofficial UN1CA 9810 is a community port of [UN1CA](https://github.com/salvogiangri/UN1CA) to the Exynos 9810 Galaxy S9, Galaxy S9+ and Galaxy Note9. This branch (`Seventeen`) brings **One UI 9.0 on Android 17 QPR1** to these phones, using the Galaxy S24 FE firmware as the base.
-
-The UN1CA build system downloads and extracts the Samsung firmware, applies the patches, adds the Exynos 9810 device support and produces a flashable recovery zip, all in one command.
-
-This is an unofficial port. It is not affiliated with Samsung or with the upstream UN1CA maintainers.
+<h1 align="center">Spidey-ROM</h1>
+<p align="center">One UI 9 (Android 17) for the Galaxy S21 FE 5G Exynos, built with the UN1CA build system.</p>
+<p align="center"><b>English</b> • <a href="README.es.md">Español</a></p>
 
 > [!WARNING]
-> **Work in progress.** One UI 9 on Exynos 9810 is still being brought up. Expect bugs.
+> **Experimental.** It has been tested on a single phone for a short time. Expect bugs, and do not use it as your daily driver yet.
 
-# Supported devices
-| Device | Codename | Models |
+# What is Spidey-ROM?
+Spidey-ROM brings the One UI 9 firmware of the Galaxy S24 FE to the Exynos Galaxy S21 FE. This repository holds the build scripts, patches and device files. The build downloads the official Samsung firmware, applies the patches and produces a flashable zip.
+
+It is a derivative of [UN1CA](https://github.com/salvogiangri/UN1CA) by salvogiangri, based on its [Android 17 port](https://github.com/Eend15/Unofficial-Un1ca-9810) by Eend15. It is **unofficial**: not affiliated with or supported by Samsung, Google, Marvel, UN1CA or any of the projects credited below. Please do not report Spidey-ROM bugs to them.
+
+# Supported device
+| Device | Codename | Model |
 |---|---|---|
-| Galaxy S9 (Exynos) | `starlte` | SM-G960F, SM-G960FD, SM-G960N |
-| Galaxy S9+ (Exynos) | `star2lte` | SM-G965F, SM-G965FD, SM-G965N |
-| Galaxy Note9 (Exynos) | `crownlte` | SM-N960F, SM-N960FD, SM-N960N |
+| Galaxy S21 FE 5G (Exynos 2100) | `r9s` | SM-G990E |
 
-**Snapdragon models are not supported.**
+**The Snapdragon models (SM-G990B, SM-G990B2, SM-G990U and others) are not supported.** The installer refuses any other model.
+
+# Status
+| Feature | Status |
+|---|---|
+| Boot, touch, 120 Hz display option | ✅ Working |
+| Wi-Fi (5 GHz) | ✅ Working |
+| Bluetooth and NFC | ✅ Turn on without crashes; pairing and payments untested |
+| SELinux enforcing, encrypted data | ✅ Kept |
+| Cameras | 🧪 All 4 detected, photos and video untested |
+| Fingerprint | 🧪 Sensor detected, enrolment untested |
+| SIM, calls and mobile data | 🧪 Modem and both slots detected, not tested with a SIM |
+| Custom boot animation | 🧪 In testing |
+| Galaxy S26 Ultra features (Now Brief and others) | ⏳ Not included |
 
 # Base
-- **One UI 9.0 / Android 17 QPR1**, from the Galaxy S24 FE (`SM-S721B/EUX`, S721BXXSGEZK1)
-- Extra parts (dynamic resolution, Adaptive colour tone) from the Galaxy S24+ (`SM-S926B/EUX`, S926BXXSJEZK1)
-- Stock S9/S9+/Note9 firmware for the device-specific files
-- DS-ACK V1.16 kernel with KernelSU Next and SuSFS
-- EROFS by default, EXT4 optional
-
-# Features
-### From UN1CA
-- High-end animations, native/live blur
-- AOD clock transition, outdoor mode, extra brightness
-- Adaptive colour tone (fully ported, using the light sensor's colour temperature)
-- Dual Messenger for all apps, custom FlipFont fonts, multi-user
-- Extra CSC features (call recording, network speed in the status bar)
-- [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) and [BluetoothLibraryPatcher](https://github.com/3arthur6/BluetoothLibraryPatcher) integrated
-- UN1CA settings: Play Integrity fix, key attestation spoof\*, hide installed apps, hide developer options, allow app downgrade, allow old targetSdk apps, allow secure screenshots, games FPS unlock and more
-
-\* Requires a valid keybox
-
-### Exynos 9810 port
-- Dedicated `exynos9810` platform with S9, S9+ and Note9 targets
-- Automatic repartitioning built in the Installer 
-- Installer that flashes the matching DS-ACK kernel for EROFS or EXT4
-- **KernelSU Next** manager preinstalled
-- Rear fingerprint sensor with swipe enrollment support ported from stock
-- Face unlock and iris scanner from the stock firmware, Intelligent Scan fully ported for one ui 9 compatibility 
-- working Bluetooth, including audio
-- Smart View and wireless DeX working (hardware video encoder)
-- Adaptive colour tone working with the S9's own light sensor
-- One UI 9 camera adapted for the S9/S9+/Note9 sensors and HAL
-- Built-in **Dynamic Island** in SystemUI, configurable in UN1CA settings, no root needed
-- 5 original Galaxy S9 **Infinity** live wallpapers with 3D gyro motion and AOD transition stars
-- SELinux **Enforcing** by default, Permissive kernel still available
-- Hard press Home button support and Unlock with Home button ported from stock
-- Proper carrier CSC and OMC support (APN, carrier features, VoLTE/IMS)
-
-
-  
-
-Report bugs in the [Telegram group](https://t.me/+sE1dIX31j5w1OWRk) or as a [GitHub issue](https://github.com/Eend15/Unofficial-Un1ca-9810/issues), with a logcat if you can.
-
-# Building
-Use **Ubuntu 24.04**, natively or in WSL. In WSL, keep the source on the Linux filesystem (under `~`, not `/mnt/c`). Plan for about **100 GB of free space**.
-
-### 1. Install the dependencies
-```bash
-sudo apt update
-sudo apt install -y git git-lfs build-essential clang lld llvm cmake ninja-build \
-  pkg-config golang-go openjdk-21-jdk-headless python3 python3-venv python3-pip \
-  python3-cryptography p7zip-full bc brotli cpio curl webp ffmpeg file attr lz4 \
-  zstd zip unzip xxd rsync perl secilc protobuf-compiler libprotobuf-dev \
-  libbrotli-dev liblz4-dev libzstd-dev liblzma-dev libpcre2-dev libgtest-dev \
-  libunwind-dev zlib1g-dev
-```
-The first build also compiles the project's own tools (apktool, android-tools, erofs-utils, samloader, signapk) into `out/tools`. This happens automatically, once.
-
-### 2. Get the source
-```bash
-git clone --recurse-submodules -b Seventeen https://github.com/Eend15/Unofficial-Un1ca-9810.git
-cd Unofficial-Un1ca-9810
-```
-Everything needed is in the clone, including the Exynos 9810 vendor blobs (`platform/exynos9810/blobs`) and the DS-ACK kernels (`platform/exynos9810/prebuilt`), so the download is a few GB.
-
-### 3. Firmware
-The build **downloads and extracts the firmware itself** from Samsung's servers:
-- Base: Galaxy S24 FE `SM-S721B/EUX` and Galaxy S24+ `SM-S926B/EUX`
-- Device: `SM-G960F`, `SM-G965F` or `SM-N960F` (`PHN`)
-
-To use your own copies instead, put the **extracted** firmware in `out/fw/` (for example `out/fw/SM-S721B_EUX`, `out/fw/SM-G965F_PHN`), each with an `.extracted` marker. A firmware zip alone is not enough.
-
-### 4. Build the ROM
-Choose your device, then build the flashable zip:
-```bash
-# Galaxy S9
-source buildenv.sh starlte
-# Galaxy S9+
-source buildenv.sh star2lte
-# Galaxy Note9
-source buildenv.sh crownlte
-
-unica make_rom -z
-```
-The zip is written to `out/`. If a build stops halfway, `unica make_rom -z -r` continues at the step that failed instead of starting over.
-
-**Options** (export before `unica make_rom`):
-| Variable | Default | Use |
-|---|---|---|
-| `EXYNOS9810_TARGET_OS_FILE_SYSTEM_TYPE` | `erofs` | `ext4` for an EXT4 build (uses a 10.8 GB system partition: installing it repartitions and erases data) |
-| `EXYNOS9810_KERNEL_VARIANT` | `Enforcing-KernelSU` | `Permissive-KernelSU` for SELinux permissive |
-
-For example, an EXT4 build with the permissive kernel:
-```bash
-source buildenv.sh star2lte
-export EXYNOS9810_TARGET_OS_FILE_SYSTEM_TYPE=ext4
-export EXYNOS9810_KERNEL_VARIANT=Permissive-KernelSU
-unica make_rom -z
-```
+- **System:** Galaxy S24 FE, `SM-S721B/EUX`, S721BXXSHEZL2 (One UI 9)
+- **Vendor:** Galaxy S21 FE, `SM-G990E/THL`, G990EXXSPHZL1
+- **Adaptive colour tone:** Galaxy S24+, `SM-S926B/EUX`
+- **Kernel:** [ChicletKernel](https://github.com/UN1CA/kernel_samsung_exynos2100) (Linux 5.4)
+- **Features:** the [UN1CA](https://github.com/salvogiangri/UN1CA) mods and settings
 
 # Installing
-### Before you start
-- Only for the [supported Exynos models](#supported-devices). **Snapdragon models are not supported.**
-- **Back up your files, EFS and modem.** The first install repartitions the phone, which **erases all data and internal storage**. Updating to a newer build of this ROM keeps your data.
-- Flash the [custom TWRP](https://drive.google.com/drive/u/1/folders/1fHC1F6aZkXxVGCHYRtzU_RQqX51rYGtk) for your device in Download Mode. It supports **EROFS** and **ROM zips larger than 5 GB**.
+> [!CAUTION]
+> Flashing can erase your data or leave your phone unusable, and unlocking the bootloader permanently trips Knox. You do this at your own risk.
 
-### Flash the ROM
-1. Copy the ROM zip for your device to a **microSD card or USB OTG drive** (internal storage is erased on the first install).
-2. Boot into TWRP, tap **Install**, select the zip and swipe to flash. The installer checks the battery (at least 15% or charging) and the zip first, then repartitions if needed and installs the matching kernel.
-3. If it stops with a partition or recovery refresh error, reboot to TWRP, go to **Wipe > Format Data**, type `yes`, and flash again.
-4. Coming from One UI 8 or older, or seeing encryption/mount errors: **Wipe > Format Data**, type `yes`.
-5. **Reboot > System**. The first boot can take several minutes.
+You need an unlocked bootloader, a custom recovery (tested with OrangeFox), at least 50% battery and the **G990EXXSIGYI3** bootloader. The installer checks the model and the bootloader and stops if they do not match.
 
-### Clean install and storage
-Phones that were repartitioned by an older build can have up to 20 GB that no partition uses; Settings counts it as "System". A clean install gives it back automatically: put the ROM zip on a microSD card or USB OTG drive, go to **Wipe > Format Data** in TWRP (**this erases all data and internal storage**), type `yes`, and flash the zip. An update without Format Data keeps your data and only tells you how much storage is unused.
+1. Back up your files, and your EFS partition from the recovery.
+2. Boot into the recovery and flash the zip.
+3. Coming from any other ROM or from stock: **Format Data**. This erases everything on the phone.
+4. Reboot. The first boot takes a few minutes.
 
-### Disclaimer
-Flashing a custom ROM is at your own risk. It can void your warranty, erase your data or make your phone unusable. The maintainers are not responsible for any damage.
+**Do not flash the full G990EXXSPHZL1 firmware with Odin** just to use this ROM: it raises the bootloader revision and cannot be undone.
 
-# Branches
-| Branch | Content |
-|---|---|
-| `Seventeen` | **One UI 9.0 / Android 17** (this branch, in development) |
-| `Android-16` | One UI 8.0 / Android 16 |
+# Building
+You need Docker and about 200 GB of free space. On Windows, `dev/unica.ps1` builds inside a container. On Ubuntu 24.04:
+
+```bash
+git clone --recurse-submodules <this repository>
+cd Spidey-ROM
+source buildenv.sh r9s
+unica make_rom -z
+```
+
+Create your own signing keys as `security/rom_platform.{pk8,x509.pem}` and `security/rom_ota.{pk8,x509.pem}`. They are private and are never part of this repository, so a build signed with other keys cannot be installed over another one without formatting data.
+
+The technical notes (what broke on Android 17 and how it was fixed) are in [dev/NOTAS.md](dev/NOTAS.md), in Spanish.
 
 # Credits
-- [salvogiangri](https://github.com/salvogiangri) and all [UN1CA contributors](https://github.com/salvogiangri/UN1CA/graphs/contributors) for UN1CA and its build system
-- Big thanks to [duhansysl](https://github.com/duhansysl) for the Exynos9810 kernel this ROM's DS-ACK kernel is built on,
-- The whole Exynos9810 community and everyone who made this possible, including all kernel and device-port contributors for the Galaxy S9, Galaxy S9+ and Galaxy Note9
-- Full credits go to [sampple-korea](https://github.com/sampple-korea) for [Dynamic Island](https://github.com/sampple-korea/dynamicisland)
-- The Galaxy S9, S9+ and Note9 kernel and development community
-- Everyone who tests builds and reports bugs ❤️
+This ROM exists thanks to other people's work:
+
+- **[salvogiangri](https://github.com/salvogiangri)** and the [UN1CA contributors](https://github.com/salvogiangri/UN1CA/graphs/contributors): the build system, the original `r9s` support, KnoxPatch and most of the features
+- **[Eend15](https://github.com/Eend15/Unofficial-Un1ca-9810)**: the Android 17 port of UN1CA this project starts from
+- **xfwdrev**: ChicletKernel module and Exynos 2100 patches, and everyone behind [the kernel](https://github.com/UN1CA/kernel_samsung_exynos2100)
+- **[MonsterROM](https://github.com/devcore94/MonsterROM)**: the SELinux type splits for Android 17
+- **AuroraROM**: reference for the network and 32-bit fixes on this generation of phones
+- **[malick186](https://github.com/malick186/S21-Ultra-5g-SM-G998B-Android-17-OneUI-9.5)**: reference for VaultKeeper on the S21 Ultra
+- **ExtremeXT, MDNSSKNGHT, Majaahh, Fede2782, DavidArsene, someone5678, HELLBOY017, KhunHtetzNaing, utkustnr, yagzie, ata-kaner, duhansysl, nhglong, ShaDisNX255**: authors of the modules used here (see each `module.prop`)
+- **[3arthur6](https://github.com/3arthur6/BluetoothLibraryPatcher)**: BluetoothLibraryPatcher
+- **Android Open Source Project**: the boot animation player
+- **Permanent Marker** by Font Diner (Apache 2.0): the font of the boot animation title
+
+If your work is here and the credit is missing or wrong, open an issue and it will be fixed.
 
 # License
-This project is licensed under the [GNU General Public License v3.0](LICENSE). External dependencies may use a different license:
-- [android-tools](https://github.com/nmeum/android-tools), [Apache License 2.0](https://github.com/nmeum/android-tools/blob/master/LICENSE)
-- [apktool](https://github.com/iBotPeaches/Apktool), [Apache License 2.0](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
-- [erofs-utils](https://github.com/sekaiacg/erofs-utils/), dual license ([GPL-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/GPL-2.0), [Apache-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/Apache-2.0))
-- [img2sdat](https://github.com/xpirt/img2sdat), [MIT License](https://github.com/xpirt/img2sdat/blob/master/LICENSE)
-- [platform_build](https://android.googlesource.com/platform/build/) (ext4_utils, f2fs_utils, signapk), [Apache License 2.0](https://source.android.com/docs/setup/about/licenses)
+The scripts and patches are under the [GNU GPL v3.0](LICENSE), like UN1CA. The kernel is under GPL-2.0 and its source is linked above. Samsung and Google apps, libraries, firmware and fonts belong to their owners and are **not** covered by this license. External tools keep their own licenses: [android-tools](https://github.com/nmeum/android-tools), [apktool](https://github.com/iBotPeaches/Apktool), [erofs-utils](https://github.com/sekaiacg/erofs-utils), [img2sdat](https://github.com/xpirt/img2sdat) and [platform_build](https://android.googlesource.com/platform/build/).
+
+Samsung, Galaxy and One UI are trademarks of Samsung Electronics. Android is a trademark of Google LLC. This project is free and is not sold.
