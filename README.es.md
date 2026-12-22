@@ -50,12 +50,12 @@ Además de One UI 9, Spidey-ROM suma los extras de UN1CA. Los activas y desactiv
 
 <table>
 <tr>
-<td valign="top" width="50%"><img src="readme-res/icons/settings.svg" width="56" align="left" alt=""/><b>Tu estilo</b><br/><br/><ul><li>Desenfoque en vivo y animaciones del inicio a elegir</li><li>Usa tus propias letras</li><li>Fondos y sonidos del Galaxy S25</li><li>Tono de color adaptable</li></ul></td>
-<td valign="top" width="50%"><img src="readme-res/icons/privacy.svg" width="56" align="left" alt=""/><b>Tu privacidad</b><br/><br/><ul><li>Oculta tus apps instaladas a otras apps</li><li>Oculta el IMEI y el número de serie en Ajustes</li><li>Oculta las opciones de desarrollador</li><li>Haz capturas donde las apps las bloquean</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/settings.svg" width="56" alt=""/><br/><b>Tu estilo</b><ul><li>Desenfoque en vivo y animaciones del inicio a elegir</li><li>Usa tus propias letras</li><li>Fondos y sonidos del Galaxy S25</li><li>Tono de color adaptable</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/privacy.svg" width="56" alt=""/><br/><b>Tu privacidad</b><ul><li>Oculta tus apps instaladas a otras apps</li><li>Oculta el IMEI y el número de serie en Ajustes</li><li>Oculta las opciones de desarrollador</li><li>Haz capturas donde las apps las bloquean</li></ul></td>
 </tr>
 <tr>
-<td valign="top" width="50%"><img src="readme-res/icons/games.svg" width="56" align="left" alt=""/><b>Tus juegos</b><br/><br/><ul><li>Desbloquea más FPS en juegos compatibles</li><li>Pantalla de 120 Hz, con opción de forzarla</li><li>Controlador gráfico del Exynos 2100 para juegos</li></ul></td>
-<td valign="top" width="50%"><img src="readme-res/icons/battery.svg" width="56" align="left" alt=""/><b>Tu teléfono</b><br/><br/><ul><li>Pantalla de información de batería que se usa en Europa</li><li>Mensajería dual para cualquier app</li><li>Varios usuarios en un mismo teléfono</li><li>Menú de reinicio: recovery, download y más</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/games.svg" width="56" alt=""/><br/><b>Tus juegos</b><ul><li>Desbloquea más FPS en juegos compatibles</li><li>Pantalla de 120 Hz, con opción de forzarla</li><li>Controlador gráfico del Exynos 2100 para juegos</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/battery.svg" width="56" alt=""/><br/><b>Tu teléfono</b><ul><li>Pantalla de información de batería que se usa en Europa</li><li>Mensajería dual para cualquier app</li><li>Varios usuarios en un mismo teléfono</li><li>Menú de reinicio: recovery, download y más</li></ul></td>
 </tr>
 </table>
 

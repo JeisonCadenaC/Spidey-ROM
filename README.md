@@ -50,12 +50,12 @@ On top of One UI 9, Spidey-ROM adds the UN1CA extras. You turn them on and off f
 
 <table>
 <tr>
-<td valign="top" width="50%"><img src="readme-res/icons/settings.svg" width="56" align="left" alt=""/><b>Your style</b><br/><br/><ul><li>Live blur and choice of launcher animations</li><li>Use your own fonts</li><li>Galaxy S25 wallpapers and sounds</li><li>Adaptive colour tone</li></ul></td>
-<td valign="top" width="50%"><img src="readme-res/icons/privacy.svg" width="56" align="left" alt=""/><b>Your privacy</b><br/><br/><ul><li>Hide your installed apps from other apps</li><li>Hide the IMEI and serial number in Settings</li><li>Hide developer options</li><li>Take screenshots where apps block them</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/settings.svg" width="56" alt=""/><br/><b>Your style</b><ul><li>Live blur and choice of launcher animations</li><li>Use your own fonts</li><li>Galaxy S25 wallpapers and sounds</li><li>Adaptive colour tone</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/privacy.svg" width="56" alt=""/><br/><b>Your privacy</b><ul><li>Hide your installed apps from other apps</li><li>Hide the IMEI and serial number in Settings</li><li>Hide developer options</li><li>Take screenshots where apps block them</li></ul></td>
 </tr>
 <tr>
-<td valign="top" width="50%"><img src="readme-res/icons/games.svg" width="56" align="left" alt=""/><b>Your games</b><br/><br/><ul><li>Unlock higher FPS in supported games</li><li>120 Hz screen, with an option to force it</li><li>Exynos 2100 graphics driver for games</li></ul></td>
-<td valign="top" width="50%"><img src="readme-res/icons/battery.svg" width="56" align="left" alt=""/><b>Your phone</b><br/><br/><ul><li>Battery information screen used in Europe</li><li>Dual Messenger for any app</li><li>Several users on one phone</li><li>Reboot menu: recovery, download and more</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/games.svg" width="56" alt=""/><br/><b>Your games</b><ul><li>Unlock higher FPS in supported games</li><li>120 Hz screen, with an option to force it</li><li>Exynos 2100 graphics driver for games</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/battery.svg" width="56" alt=""/><br/><b>Your phone</b><ul><li>Battery information screen used in Europe</li><li>Dual Messenger for any app</li><li>Several users on one phone</li><li>Reboot menu: recovery, download and more</li></ul></td>
 </tr>
 </table>
 
