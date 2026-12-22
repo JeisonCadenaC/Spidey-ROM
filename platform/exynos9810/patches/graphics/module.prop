@@ -1,4 +1,0 @@
-id=graphics
-name=Exynos9810 graphics stack
-author=UN1CA Exynos9810
-description=Gralloc2-capable libui for the Mali G72 vendor (mapper 2.x only).
