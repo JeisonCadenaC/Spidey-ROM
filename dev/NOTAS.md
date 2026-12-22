@@ -91,6 +91,27 @@
 - Al terminar el arranque se corta ADB: hay que activar la depuración USB en Ajustes.
 - Comprobado en el teléfono el 2026-12-22: Bluetooth y NFC encendidos y sin cierres, 2 ranuras de SIM (sin probar con SIM).
 
+## Fallos con PIN y uso real (2026-12-22, la 1.0.0 publicada los tiene)
+
+- **El PIN se acepta pero los datos no se abren** («Iniciando teléfono», Ajustes sin cuentas). En equipos lanzados con
+  Android 11 o menos, `LockSettingsService.unlockCeStorage` manda a vold la ficha de Gatekeeper. El vold del donante
+  no usa fichas y la rechaza con -22 («Vold doesn't use auth tokens…») antes de probar la clave, así que los datos no
+  se dañan. Sin PIN no pasa, por eso no salió en las pruebas. Arreglo: `platform/exynos2100/patches/vold_token`.
+- **Las apps no abren, todo se congela y vuelve al logo.** El zygote nativo de Android 17 (`zygote_next`) quita a cada
+  hijo todas las capacidades que conoce, incluidas PERFMON, BPF y CHECKPOINT_RESTORE (38 a 40), que no existen en el
+  kernel 5.4. `prctl(PR_CAPBSET_READ)` devuelve EINVAL, `cap_within_bound` lo da como error y el hijo se cierra
+  (`child_process.rs`, «Failed to check capability bound»). `AppZygote` lo espera 60 s o más con el hilo
+  `ActivityManager:procStart` ocupado y el watchdog reinicia `system_server`. Arreglo:
+  `platform/exynos2100/patches/native_zygote`.
+- El cuelgue se vio en los registros (02:49, 03:39 y 03:48); la muerte del hijo se dedujo del código y del binario, no
+  quedó registrada.
+- Comprobado el 2026-12-22: con el arreglo, el PIN abre los datos que ya estaban, sin formatear. Repetido tras un
+  segundo reinicio. Falta usar Chrome sin cuelgues.
+- OrangeFox se cayó dos veces al instalar (`Unrecoverable System MMU Fault` del controlador de pantalla). Al reintentar,
+  el instalador reanudó desde `/cache/recovery/last_command` y dejó 41 archivos dañados. Tras una caída hay que borrar
+  ese archivo antes de reinstalar.
+- ADB no responde con la pantalla apagada: el teléfono está dormido, no colgado.
+
 ## Pendiente de investigar
 
 - `system_server_watchdog` el 2026-12-22 a las 01:31 (aviso previo a las 01:30:17), con la ROM anterior a la animación.
@@ -98,6 +119,32 @@
   Ambos se leen con `adb shell dumpsys dropbox --print system_server_watchdog` (o `SYSTEM_TOMBSTONE`).
 - OrangeFox tuvo un fallo de kernel (`KPON`) a mitad de una instalación; el reintento terminó bien. Comparar siempre el
   SHA-256 de la partición antes de reiniciar.
+
+## Próximos pasos
+
+### 1. Root sin tocar el kernel (Camino A, elegido para empezar)
+
+- La guía de XDA (KernelSU Next + SUSFS) es para OnePlus. KernelSU y SUSFS son parches **dentro del kernel**
+  y ChicletKernel solo se publica en variante `VANILLA` (comprobado en todas las versiones, v6.2–v7): no hay
+  build con KSU/SUSFS para `r9s`. Esa guía tal cual no se puede seguir aquí.
+- En Samsung el root se hace con **Magisk** (parchear `boot.img`, sin tocar el kernel). Encima:
+  **Zygisk + Shamiko** (oculta el root, hace el papel de SUSFS) **+ PlayIntegrityFix + TrickyStore (SIN keybox)
+  + LSPosed + HideMyApplist**.
+- Da: root, Play Store «certificado», integridad **básica** (banca, RCS, Revolut) y root oculto.
+  **No da Google Wallet para pagar**: eso necesita integridad fuerte, que depende de un keybox (descartado,
+  son claves filtradas que Google anula).
+- Camino B (si algún día quiere la guía al pie de la letra): compilar ChicletKernel desde su código con
+  KernelSU-Next + SUSFS. Varias horas y riesgo de brickear; tampoco da Wallet. Pendiente de decisión.
+- Necesita el teléfono conectado con depuración USB. Aprovechar para leer el cuelgue `system_server_watchdog`
+  de arriba.
+
+### 2. Sistema de OTA propio (lanzar mis actualizaciones)
+
+- UN1CA Updates se quitó del repositorio el 2026-12-22 (módulo `choidujour` y su enlace en Ajustes): es una app cerrada,
+  solo para las versiones oficiales de UN1CA. Spidey-ROM nunca la llevó instalada. No usarla ni adaptarla.
+- Hace falta una app propia y sencilla: leer un `updates.json` del repo (versión, fecha, cambios, enlace y SHA-256),
+  descargar, comprobar la firma con el certificado `rom_ota` y pasar el ZIP a OrangeFox.
+- Para OTA incrementales, guardar los `target_files` de cada versión. El de la 1.0.0 tiene los dos fallos graves.
 
 ## Animación de arranque (Grafiti)
 

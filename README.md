@@ -84,7 +84,8 @@ There is also a matching shutdown animation (still to be tested), the spider ico
 | **Cameras** | 🧪 | All 4 detected; photos and video still to be tested |
 | **Fingerprint** | 🧪 | Sensor detected; enrolment still to be tested |
 | **Calls, SMS and mobile data** | 🧪 | Modem and both slots detected; still to be tested with a SIM |
-| **Stability** | ❌ | Serious bug: apps stop opening and the system restarts. [Details](#download) |
+| **Data after a restart with a PIN** | ✅ | Fixed; tested on the phone over two restarts |
+| **Stability** | 🧪 | Fix for the app freezes installed; still being tested. [Details](#download) |
 
 ## Is my phone compatible?
 
@@ -98,11 +99,12 @@ Check yours in **Settings › About phone › Model number**. The installer also
 ## Download
 
 > [!CAUTION]
-> **1.0.0 has been withdrawn. Do not install it.** Apps can stop opening and the phone can restart on its own. After one of these freezes, our test phone accepts the PIN but stays on "Phone is starting" and its data does not open.
+> **1.0.0 has been withdrawn. Do not install it.** Apps can stop opening and the phone can restart on its own. With a screen lock set, after a restart the phone accepts the PIN but stays on "Phone is starting" and does not open your data.
 
-- **What we know:** Android 17's native app zygote does not respond on this phone, so the system waits for it and cannot open any app. We are still looking into why the data does not open after the restart.
-- **If you already installed it:** copy your files to another device now, while the phone still works.
-- **Next version:** there is no date yet. The link will return here once the fix has been tested on a phone.
+- **Data that does not open:** fixed. The ROM sent the storage service an extra token that the S24 FE version rejects, so it never tried the key. The data is not damaged: on our test phone it opened again without formatting.
+- **Freezes:** fixed in the code, still being tested. Android 17's new way of starting some processes asks for three permissions that kernel 5.4 does not have. The process closed and the system kept waiting for it.
+- **If you already installed 1.0.0:** back up what you can and do not format. The next version is meant to be installed on top.
+- **Next version:** there is no date yet. The link will return here once the tests are finished. The fixes are already in the source code: [`vold_token`](platform/exynos2100/patches/vold_token) and [`native_zygote`](platform/exynos2100/patches/native_zygote).
 
 <p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Thread-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="XDA thread"/></a></p>
 

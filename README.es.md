@@ -84,7 +84,8 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 | **Cámaras** | 🧪 | Detecta las 4; falta probar fotos y video |
 | **Huella** | 🧪 | Sensor detectado; falta probar el registro |
 | **Llamadas, SMS y datos móviles** | 🧪 | Detecta el módem y las dos ranuras; falta probar con una SIM |
-| **Estabilidad** | ❌ | Fallo grave: las apps dejan de abrirse y el sistema se reinicia. [Más detalles](#descarga) |
+| **Datos tras reiniciar con PIN** | ✅ | Corregido; probado en el teléfono en dos reinicios |
+| **Estabilidad** | 🧪 | Arreglo de los congelamientos instalado; seguimos probándolo. [Más detalles](#descarga) |
 
 ## ¿Mi teléfono es compatible?
 
@@ -98,11 +99,12 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 ## Descarga
 
 > [!CAUTION]
-> **La 1.0.0 está retirada. No la instales.** Las apps pueden dejar de abrirse y el teléfono puede reiniciarse solo. Tras uno de esos cuelgues, nuestro teléfono de pruebas acepta el PIN, pero se queda en «Iniciando teléfono» y no abre sus datos.
+> **La 1.0.0 está retirada. No la instales.** Las apps pueden dejar de abrirse y el teléfono puede reiniciarse solo. Si tienes bloqueo de pantalla, al reiniciar acepta el PIN, pero se queda en «Iniciando teléfono» y no abre tus datos.
 
-- **Lo que sabemos:** el zygote nativo de apps de Android 17 no responde en este teléfono, y el sistema se queda esperándolo sin poder abrir ninguna app. Seguimos investigando por qué los datos no se abren después del reinicio.
-- **Si ya la instalaste:** copia tus archivos a otro dispositivo ahora, mientras el teléfono funcione.
-- **Próxima versión:** todavía no hay fecha. El enlace volverá aquí cuando el arreglo esté probado en un teléfono.
+- **Datos que no se abren:** corregido. La ROM le enviaba al servicio de almacenamiento una ficha extra que la versión del S24 FE rechaza, así que nunca llegaba a probar la clave. Los datos no se dañan: en nuestro teléfono de pruebas volvieron a abrirse sin formatear.
+- **Congelamientos:** corregido en el código, seguimos probándolo. La forma nueva de Android 17 de iniciar algunos procesos consulta tres permisos que no existen en el kernel 5.4. El proceso se cerraba y el sistema se quedaba esperándolo.
+- **Si ya instalaste la 1.0.0:** copia lo que puedas y no formatees. La próxima versión está pensada para instalarse encima.
+- **Próxima versión:** todavía no hay fecha. El enlace volverá aquí cuando terminen las pruebas. Los arreglos ya están en el código: [`vold_token`](platform/exynos2100/patches/vold_token) y [`native_zygote`](platform/exynos2100/patches/native_zygote).
 
 <p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Hilo-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="Hilo en XDA"/></a></p>
 
