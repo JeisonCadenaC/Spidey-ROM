@@ -30,8 +30,10 @@ It is a derivative of [UN1CA](https://github.com/salvogiangri/UN1CA) by salvogia
 | Cameras | 🧪 All 4 detected, photos and video untested |
 | Fingerprint | 🧪 Sensor detected, enrolment untested |
 | SIM, calls and mobile data | 🧪 Modem and both slots detected, not tested with a SIM |
-| Custom boot animation | 🧪 In testing |
+| Custom boot animation | ✅ Working |
 | Galaxy S26 Ultra features (Now Brief and others) | ⏳ Not included |
+
+**Known issue:** the system hung and restarted itself once during testing. The cause is not known yet.
 
 # Base
 - **System:** Galaxy S24 FE, `SM-S721B/EUX`, S721BXXSHEZL2 (One UI 9)
@@ -57,7 +59,7 @@ You need an unlocked bootloader, a custom recovery (tested with OrangeFox), at l
 You need Docker and about 200 GB of free space. On Windows, `dev/unica.ps1` builds inside a container. On Ubuntu 24.04:
 
 ```bash
-git clone --recurse-submodules <this repository>
+git clone --recurse-submodules https://github.com/JeisonCadenaC/Spidey-ROM.git
 cd Spidey-ROM
 source buildenv.sh r9s
 unica make_rom -z

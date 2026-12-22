@@ -30,8 +30,10 @@ Es un derivado de [UN1CA](https://github.com/salvogiangri/UN1CA), de salvogiangr
 | Cámaras | 🧪 Detecta las 4; fotos y video sin probar |
 | Huella | 🧪 Sensor detectado; registro sin probar |
 | SIM, llamadas y datos móviles | 🧪 Detecta el módem y las dos ranuras; sin probar con una SIM |
-| Animación de arranque propia | 🧪 En pruebas |
+| Animación de arranque propia | ✅ Funciona |
 | Funciones del Galaxy S26 Ultra (Now Brief y otras) | ⏳ No incluidas |
+
+**Fallo conocido:** el sistema se quedó colgado y se reinició solo una vez durante las pruebas. Todavía no se sabe la causa.
 
 # Base
 - **Sistema:** Galaxy S24 FE, `SM-S721B/EUX`, S721BXXSHEZL2 (One UI 9)
@@ -57,7 +59,7 @@ Necesitas el bootloader desbloqueado, un recovery personalizado (probado con Ora
 Necesitas Docker y unos 200 GB libres. En Windows, `dev/unica.ps1` compila dentro de un contenedor. En Ubuntu 24.04:
 
 ```bash
-git clone --recurse-submodules <este repositorio>
+git clone --recurse-submodules https://github.com/JeisonCadenaC/Spidey-ROM.git
 cd Spidey-ROM
 source buildenv.sh r9s
 unica make_rom -z

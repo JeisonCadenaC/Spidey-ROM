@@ -87,12 +87,20 @@
 - Al terminar el arranque se corta ADB: hay que activar la depuración USB en Ajustes.
 - Comprobado en el teléfono el 2026-12-22: Bluetooth y NFC encendidos y sin cierres, 2 ranuras de SIM (sin probar con SIM).
 
+## Pendiente de investigar
+
+- `system_server_watchdog` el 2026-12-22 a las 01:31 (aviso previo a las 01:30:17), con la ROM anterior a la animación.
+- Un proceso nativo deja un `SYSTEM_TOMBSTONE` en cada arranque (01:22:10 y 01:42:26).
+  Ambos se leen con `adb shell dumpsys dropbox --print system_server_watchdog` (o `SYSTEM_TOMBSTONE`).
+- OrangeFox tuvo un fallo de kernel (`KPON`) a mitad de una instalación; el reintento terminó bien. Comparar siempre el
+  SHA-256 de la partición antes de reiniciar.
+
 ## Animación de arranque (Grafiti)
 
 - `bootsamsung.qmg` es un formato que solo Samsung sabe generar. `unica/mods/bootanim` cambia el reproductor por el de
   Android 17 (GSI oficial CP2A.260605.012), que lee `/system/media/bootanimation.zip`.
 - Los fotogramas salen de `dev/bootanim/render.py`. El bucle son 18 imágenes y una pausa, para gastar poca memoria.
-- El reproductor funciona ejecutado a mano con One UI encendido; falta probarlo en un arranque real.
+- Probada en un arranque real el 2026-12-22. La de apagado está sin comprobar.
 - El dibujo ASCII del instalador está en `unica/banner.txt` (máximo 40 columnas).
 
 ## Parches rehechos para S721BXXSHEZL2
