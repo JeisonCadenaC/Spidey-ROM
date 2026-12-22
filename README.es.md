@@ -15,7 +15,7 @@
 Spidey-ROM le da una nueva vida al Galaxy S21 FE Exynos: **One UI 9 con Android 17**, Now Brief, Galaxy AI y decenas de opciones extra, en un teléfono que salió en 2022.
 
 > [!WARNING]
-> **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. La [descarga](#descarga) es una beta para probar.
+> **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. **La descarga de la 1.0.0 está [retirada](#descarga)** por un fallo grave.
 
 ## Galaxy AI
 
@@ -84,7 +84,7 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 | **Cámaras** | 🧪 | Detecta las 4; falta probar fotos y video |
 | **Huella** | 🧪 | Sensor detectado; falta probar el registro |
 | **Llamadas, SMS y datos móviles** | 🧪 | Detecta el módem y las dos ranuras; falta probar con una SIM |
-| **Estabilidad** | ⚠️ | El sistema se colgó y se reinició una vez durante las pruebas. Aún no se sabe la causa |
+| **Estabilidad** | ❌ | Fallo grave: las apps dejan de abrirse y el sistema se reinicia. [Más detalles](#descarga) |
 
 ## ¿Mi teléfono es compatible?
 
@@ -97,18 +97,14 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 
 ## Descarga
 
-<p align="center"><a href="https://gofile.io/d/UKsmnuy5"><img src="https://img.shields.io/badge/Descargar-1.0.0%20beta-e5232e?style=for-the-badge" height="42" alt="Descargar 1.0.0 beta"/></a> <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Hilo-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="Hilo en XDA"/></a></p>
+> [!CAUTION]
+> **La 1.0.0 está retirada. No la instales.** Las apps pueden dejar de abrirse y el teléfono puede reiniciarse solo. Tras uno de esos cuelgues, nuestro teléfono de pruebas acepta el PIN, pero se queda en «Iniciando teléfono» y no abre sus datos.
 
-| | |
-|---|---|
-| Archivo | `Spidey-ROM_1.0.0_20261222_r9s.zip` (6,76 GB) |
-| Modelo | Solo SM-G990E |
-| SHA-256 | `4bcf0c0a2ee0db0c22cc034ccdd3850edd572bbb60657f0859260785cdd695b5` |
+- **Lo que sabemos:** el zygote nativo de apps de Android 17 no responde en este teléfono, y el sistema se queda esperándolo sin poder abrir ninguna app. Seguimos investigando por qué los datos no se abren después del reinicio.
+- **Si ya la instalaste:** copia tus archivos a otro dispositivo ahora, mientras el teléfono funcione.
+- **Próxima versión:** todavía no hay fecha. El enlace volverá aquí cuando el arreglo esté probado en un teléfono.
 
-> [!WARNING]
-> Este ZIP completo todavía no se ha instalado en ningún teléfono: el mismo sistema se probó por partes. Instálalo solo si sabes recuperar tu teléfono.
-
-Comprueba el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0.0_20261222_r9s.zip`
+<p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Hilo-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="Hilo en XDA"/></a></p>
 
 ## Instalación
 
@@ -136,7 +132,7 @@ Comprueba el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0
 
 <details>
 <summary><b>¿Dónde la descargo?</b></summary>
-<br/>En la sección <a href="#descarga">Descarga</a>. Es una beta: falta probar llamadas, cámara y huella.
+<br/>La versión 1.0.0 se retiró por un fallo grave. Lee la sección <a href="#descarga">Descarga</a>.
 </details>
 
 <details>
