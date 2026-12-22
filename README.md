@@ -1,63 +1,195 @@
-<p align="center">
-  <img loading="lazy" src="readme-res/spidey-rom-boot.webp" width="260" alt="Spidey-ROM boot animation: a red spider, the name Spidey ROM and Powered by JeisonCadenaC"/>
-</p>
+<p align="center"><img src="readme-res/spidey-rom-banner.svg" width="100%" alt="Spidey-ROM"/></p>
 <h1 align="center">Spidey-ROM</h1>
-<p align="center">One UI 9 (Android 17) for the Galaxy S21 FE 5G Exynos, built with the UN1CA build system.</p>
+<p align="center"><b>The One UI 9 experience on your Galaxy S21 FE Exynos</b></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/One%20UI-9-e5232e?style=for-the-badge" alt="One UI: 9"/>
+  <img src="https://img.shields.io/badge/Android-17-111111?style=for-the-badge&logo=android&logoColor=white" alt="Android: 17"/>
+  <img src="https://img.shields.io/badge/Galaxy%20S21%20FE-SM--G990E-111111?style=for-the-badge" alt="Galaxy S21 FE: SM--G990E"/>
+  <img src="https://img.shields.io/badge/status-experimental-e5232e?style=for-the-badge" alt="status: experimental"/>
+</p>
 <p align="center"><b>English</b> • <a href="README.es.md">Español</a></p>
+<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#made-for-you">Features</a> • <a href="#what-works">What works</a> • <a href="#install">Install</a> • <a href="#faq">FAQ</a> • <a href="#credits">Credits</a></p>
+
+---
+
+Spidey-ROM gives the Exynos Galaxy S21 FE a new life: **One UI 9 on Android 17**, with Now Brief, Galaxy AI and dozens of extra options, on a phone released in 2022.
 
 > [!WARNING]
-> **Experimental.** It has been tested on a single phone for a short time. Expect bugs, and do not use it as your daily driver yet.
+> **Experimental.** Tested on a single phone for a short time. Expect bugs, and do not use it on your everyday phone yet. **There is no public download yet.**
 
-# What is Spidey-ROM?
-Spidey-ROM brings the One UI 9 firmware of the Galaxy S24 FE to the Exynos Galaxy S21 FE. This repository holds the build scripts, patches and device files. The build downloads the official Samsung firmware, applies the patches and produces a flashable zip.
+## Galaxy AI
 
-It is a derivative of [UN1CA](https://github.com/salvogiangri/UN1CA) by salvogiangri, based on its [Android 17 port](https://github.com/Eend15/Unofficial-Un1ca-9810) by Eend15. It is **unofficial**: not affiliated with or supported by Samsung, Google, Marvel, UN1CA or any of the projects credited below. Please do not report Spidey-ROM bugs to them.
+The AI is the heart of this ROM. These are the functions included:
 
-# Supported device
-| Device | Codename | Model |
-|---|---|---|
-| Galaxy S21 FE 5G (Exynos 2100) | `r9s` | SM-G990E |
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/brief.svg" width="72" alt=""/><br/><b>Now Brief</b> ✅<br/><sub>Your day at a glance: weather, calendar and suggestions, morning to night.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/photo.svg" width="72" alt=""/><br/><b>Photo assist</b> 🧪<br/><sub>Erase people and objects, remove shadows and reflections, and move things in a photo.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/audio.svg" width="72" alt=""/><br/><b>Audio eraser</b> 🧪<br/><sub>Lower the wind, the crowd or the background noise of your videos.</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/translate.svg" width="72" alt=""/><br/><b>Interpreter</b> 🧪<br/><sub>Two people, two languages, one conversation translated on the spot.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/call.svg" width="72" alt=""/><br/><b>Call assist</b> 🧪<br/><sub>Live translation of your calls, and calls you answer by text.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/write.svg" width="72" alt=""/><br/><b>Writing assist</b> 🧪<br/><sub>Fix, rewrite, summarise or translate from the Samsung keyboard.</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/draw.svg" width="72" alt=""/><br/><b>Drawing assist</b> 🧪<br/><sub>Turn a quick sketch or a sentence into an image.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/search.svg" width="72" alt=""/><br/><b>Smart search</b> 🧪<br/><sub>Find a setting by describing what you want to do.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/privacy.svg" width="72" alt=""/><br/><b>Bixby and Google</b> 🧪<br/><sub>Bixby and the Google app, ready from the first boot.</sub></td>
+</tr>
+</table>
 
-**The Snapdragon models (SM-G990B, SM-G990B2, SM-G990U and others) are not supported.** The installer refuses any other model.
+<p align="center"><sub>✅ tested on the phone • 🧪 included, still to be tested</sub></p>
 
-# Status
-| Feature | Status |
+> [!NOTE]
+> Many AI functions need a Samsung or Google account and an internet connection, and depend on your language and region. Those made for newer chips may not work on the Exynos 2100.
+
+## Made for you
+
+On top of One UI 9, Spidey-ROM adds the UN1CA extras. You turn them on and off from their own menu in Settings:
+
+<table>
+<tr>
+<td valign="top" width="50%"><img src="readme-res/icons/settings.svg" width="56" align="left" alt=""/><b>Your style</b><br/><br/><ul><li>Live blur and choice of launcher animations</li><li>Use your own fonts</li><li>Galaxy S25 wallpapers and sounds</li><li>Adaptive colour tone</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/privacy.svg" width="56" align="left" alt=""/><b>Your privacy</b><br/><br/><ul><li>Hide your installed apps from other apps</li><li>Hide the IMEI and serial number in Settings</li><li>Hide developer options</li><li>Take screenshots where apps block them</li></ul></td>
+</tr>
+<tr>
+<td valign="top" width="50%"><img src="readme-res/icons/games.svg" width="56" align="left" alt=""/><b>Your games</b><br/><br/><ul><li>Unlock higher FPS in supported games</li><li>120 Hz screen, with an option to force it</li><li>Exynos 2100 graphics driver for games</li></ul></td>
+<td valign="top" width="50%"><img src="readme-res/icons/battery.svg" width="56" align="left" alt=""/><b>Your phone</b><br/><br/><ul><li>Battery information screen used in Europe</li><li>Dual Messenger for any app</li><li>Several users on one phone</li><li>Reboot menu: recovery, download and more</li></ul></td>
+</tr>
+</table>
+
+<p align="center"><sub>These extras are included; not all of them have been tested on the S21 FE yet.</sub></p>
+
+## Its own look
+
+<img src="readme-res/spidey-rom-boot.webp" width="220" align="right" alt="Boot animation: a red spider, the name Spidey ROM and Powered by JeisonCadenaC"/>
+
+The phone turns on with a boot animation made for this ROM: the spider assembles leg by leg, flashes and signs off.
+
+There is also a matching shutdown animation (still to be tested), the spider icon in Settings and, for the curious, a giant ASCII spider in the installer. 🕷️
+
+<br clear="both"/>
+
+## What works
+
+| Area | | Status |
+|---|:---:|---|
+| **Boot, touch and 120 Hz** | ✅ | Working |
+| **Wi-Fi** | ✅ | Working (5 GHz) |
+| **Bluetooth** | ✅ | Turns on without crashes; pairing still to be tested |
+| **NFC** | ✅ | Turns on without crashes; payments still to be tested |
+| **Now Brief** | ✅ | Working |
+| **Boot animation** | ✅ | Working |
+| **Cameras** | 🧪 | All 4 detected; photos and video still to be tested |
+| **Fingerprint** | 🧪 | Sensor detected; enrolment still to be tested |
+| **Calls, SMS and mobile data** | 🧪 | Modem and both slots detected; still to be tested with a SIM |
+| **Stability** | ⚠️ | The system hung and restarted once during testing. Cause unknown so far |
+
+## Is my phone compatible?
+
+| Model | Compatible |
 |---|---|
-| Boot, touch, 120 Hz display option | ✅ Working |
-| Wi-Fi (5 GHz) | ✅ Working |
-| Bluetooth and NFC | ✅ Turn on without crashes; pairing and payments untested |
-| SELinux enforcing, encrypted data | ✅ Kept |
-| Cameras | 🧪 All 4 detected, photos and video untested |
-| Fingerprint | 🧪 Sensor detected, enrolment untested |
-| SIM, calls and mobile data | 🧪 Modem and both slots detected, not tested with a SIM |
-| Custom boot animation | ✅ Working |
-| Now Brief | ✅ Included |
-| Galaxy AI: photo editor with object, shadow and reflection eraser, Interpreter, Call assistant, Bixby | 🧪 Included, not every function tested |
+| **SM-G990E** (Exynos 2100) | ✅ Yes |
+| SM-G990B, SM-G990B2, SM-G990U and other Snapdragon models | ❌ No |
 
-**Known issue:** the system hung and restarted itself once during testing. The cause is not known yet.
+Check yours in **Settings › About phone › Model number**. The installer also checks it, and stops if it is not an SM-G990E.
 
-# Base
-- **System:** Galaxy S24 FE, `SM-S721B/EUX`, S721BXXSHEZL2 (One UI 9)
-- **Vendor:** Galaxy S21 FE, `SM-G990E/THL`, G990EXXSPHZL1
-- **Adaptive colour tone:** Galaxy S24+, `SM-S926B/EUX`
-- **Kernel:** [ChicletKernel](https://github.com/UN1CA/kernel_samsung_exynos2100) (Linux 5.4)
-- **Features:** the [UN1CA](https://github.com/salvogiangri/UN1CA) mods and settings, including its Galaxy S25 features (Now Brief, Galaxy AI, adaptive colour tone, sounds)
+## Install
 
-# Installing
 > [!CAUTION]
-> Flashing can erase your data or leave your phone unusable, and unlocking the bootloader permanently trips Knox. You do this at your own risk.
+> Installing a ROM can erase your data or leave your phone unusable, and unlocking the bootloader **permanently trips Knox**: Samsung Pay and Secure Folder may never work again on the stock firmware. You do this at your own risk.
 
-You need an unlocked bootloader, a custom recovery (tested with OrangeFox), at least 50% battery and the **G990EXXSIGYI3** bootloader. The installer checks the model and the bootloader and stops if they do not match.
+**Before you start**
 
-1. Back up your files, and your EFS partition from the recovery.
-2. Boot into the recovery and flash the zip.
-3. Coming from any other ROM or from stock: **Format Data**. This erases everything on the phone.
-4. Reboot. The first boot takes a few minutes.
+- [ ] SM-G990E with the bootloader unlocked
+- [ ] **G990EXXSIGYI3** bootloader installed (the installer checks it)
+- [ ] A custom recovery, tested with OrangeFox
+- [ ] Battery above 50%
+- [ ] A copy of your files on a computer, and of the EFS partition from the recovery
 
-**Do not flash the full G990EXXSPHZL1 firmware with Odin** just to use this ROM: it raises the bootloader revision and cannot be undone.
+**Steps**
 
-# Building
-You need Docker and about 200 GB of free space. On Windows, `dev/unica.ps1` builds inside a container. On Ubuntu 24.04:
+1. Boot into the recovery and install the ZIP.
+2. Coming from another ROM or from stock: **Format Data**. This erases everything on the phone.
+3. Reboot. The first boot takes a few minutes; let the spider work.
+
+> [!IMPORTANT]
+> Do not install the full G990EXXSPHZL1 firmware with Odin just to use this ROM: it raises the bootloader revision and cannot be undone.
+
+## FAQ
+
+<details>
+<summary><b>Where is the download?</b></summary>
+<br/>There isn't one yet. Calls, the camera and the fingerprint sensor still need testing. It will be announced in Releases.
+</details>
+
+<details>
+<summary><b>Will banking apps and Google Wallet work?</b></summary>
+<br/>It is not guaranteed. The bootloader is unlocked, so some apps may refuse to work.
+</details>
+
+<details>
+<summary><b>Does it have the Galaxy S26 Ultra features?</b></summary>
+<br/>Nothing has been taken from the S26 Ultra. The AI comes from the S24 FE firmware and from the Galaxy S25 features that UN1CA adds.
+</details>
+
+<details>
+<summary><b>Will I lose my data?</b></summary>
+<br/>Yes, the first time. You must format the phone when coming from another ROM.
+</details>
+
+<details>
+<summary><b>Can I go back to stock?</b></summary>
+<br/>Yes, with Odin and the official firmware for your model, never with an older bootloader revision. Knox stays tripped.
+</details>
+
+<details>
+<summary><b>I found a bug</b></summary>
+<br/>Open an <a href="https://github.com/JeisonCadenaC/Spidey-ROM/issues">issue</a> with your model, what you were doing and the time it happened. Please do not report it to UN1CA or Samsung.
+</details>
+
+## Credits
+
+Spidey-ROM is made by **[JeisonCadenaC](https://github.com/JeisonCadenaC)**, standing on the work of many people. Thank you all. ❤️
+
+| Who | For what |
+|---|---|
+| **[salvogiangri](https://github.com/salvogiangri)** and the [UN1CA contributors](https://github.com/salvogiangri/UN1CA/graphs/contributors) | The build system, the original S21 FE support, KnoxPatch and most of the features |
+| **[Eend15](https://github.com/Eend15/Unofficial-Un1ca-9810)** | The Android 17 port of UN1CA this project starts from |
+| **xfwdrev** and the [kernel contributors](https://github.com/UN1CA/kernel_samsung_exynos2100) | ChicletKernel and the Exynos 2100 patches |
+| **[MonsterROM](https://github.com/devcore94/MonsterROM)** | The SELinux type splits for Android 17 |
+| **AuroraROM** | Reference for the network and 32-bit fixes |
+| **[malick186](https://github.com/malick186/S21-Ultra-5g-SM-G998B-Android-17-OneUI-9.5)** | Reference for VaultKeeper on the S21 Ultra |
+| **[3arthur6](https://github.com/3arthur6/BluetoothLibraryPatcher)** | BluetoothLibraryPatcher |
+| ExtremeXT, MDNSSKNGHT, Majaahh, Fede2782, DavidArsene, someone5678, HELLBOY017, KhunHtetzNaing, utkustnr, yagzie, ata-kaner, duhansysl, nhglong, ShaDisNX255 | Authors of the modules used here (see each `module.prop`) |
+| **Android Open Source Project** | The boot animation player |
+| **Font Diner** | The Permanent Marker font (Apache 2.0) |
+
+Is your work here without credit, or is the credit wrong? Open an issue and it will be fixed.
+
+---
+
+## Technical details
+
+From here on, for developers and the curious.
+
+### What it is made of
+
+| Part | Source |
+|---|---|
+| System | Galaxy S24 FE, `SM-S721B/EUX`, S721BXXSHEZL2 (One UI 9, Android 17) |
+| Vendor | Galaxy S21 FE, `SM-G990E/THL`, G990EXXSPHZL1 |
+| Kernel | [ChicletKernel](https://github.com/UN1CA/kernel_samsung_exynos2100) (Linux 5.4) |
+| AI and extras | S24 FE firmware and [UN1CA](https://github.com/salvogiangri/UN1CA), with its Galaxy S25 features |
+| Adaptive colour tone | Galaxy S24+, `SM-S926B/EUX` |
+| Codename | `r9s` |
+
+SELinux stays enforcing and the data stays encrypted.
+
+### Building
+
+You need Docker and about 200 GB of free space. The build downloads the official Samsung firmware, applies the patches and produces the ZIP. On Windows, `dev/unica.ps1` builds inside a container. On Ubuntu 24.04:
 
 ```bash
 git clone --recurse-submodules https://github.com/JeisonCadenaC/Spidey-ROM.git
@@ -68,25 +200,12 @@ unica make_rom -z
 
 Create your own signing keys as `security/rom_platform.{pk8,x509.pem}` and `security/rom_ota.{pk8,x509.pem}`. They are private and are never part of this repository, so a build signed with other keys cannot be installed over another one without formatting data.
 
-The technical notes (what broke on Android 17 and how it was fixed) are in [dev/NOTAS.md](dev/NOTAS.md), in Spanish.
+### How Android 17 was made to boot
 
-# Credits
-This ROM exists thanks to other people's work:
+Among other things: the 32-bit runtime the S21 FE vendor needs, the 30.0 SELinux policy, network BPF on kernel 5.4, access to `/dev/ion`, and the Bluetooth and NFC modules. The full story is in [dev/NOTAS.md](dev/NOTAS.md) (in Spanish).
 
-- **[salvogiangri](https://github.com/salvogiangri)** and the [UN1CA contributors](https://github.com/salvogiangri/UN1CA/graphs/contributors): the build system, the original `r9s` support, KnoxPatch and most of the features
-- **[Eend15](https://github.com/Eend15/Unofficial-Un1ca-9810)**: the Android 17 port of UN1CA this project starts from
-- **xfwdrev**: ChicletKernel module and Exynos 2100 patches, and everyone behind [the kernel](https://github.com/UN1CA/kernel_samsung_exynos2100)
-- **[MonsterROM](https://github.com/devcore94/MonsterROM)**: the SELinux type splits for Android 17
-- **AuroraROM**: reference for the network and 32-bit fixes on this generation of phones
-- **[malick186](https://github.com/malick186/S21-Ultra-5g-SM-G998B-Android-17-OneUI-9.5)**: reference for VaultKeeper on the S21 Ultra
-- **ExtremeXT, MDNSSKNGHT, Majaahh, Fede2782, DavidArsene, someone5678, HELLBOY017, KhunHtetzNaing, utkustnr, yagzie, ata-kaner, duhansysl, nhglong, ShaDisNX255**: authors of the modules used here (see each `module.prop`)
-- **[3arthur6](https://github.com/3arthur6/BluetoothLibraryPatcher)**: BluetoothLibraryPatcher
-- **Android Open Source Project**: the boot animation player
-- **Permanent Marker** by Font Diner (Apache 2.0): the font of the boot animation title
+### License
 
-If your work is here and the credit is missing or wrong, open an issue and it will be fixed.
+The scripts and patches are under the [GNU GPL v3.0](LICENSE), like UN1CA. The kernel is under GPL-2.0 and its source is linked above. Samsung and Google apps, libraries, firmware and fonts belong to their owners and are **not** covered by this license. External tools keep their own: [android-tools](https://github.com/nmeum/android-tools), [apktool](https://github.com/iBotPeaches/Apktool), [erofs-utils](https://github.com/sekaiacg/erofs-utils), [img2sdat](https://github.com/xpirt/img2sdat) and [platform_build](https://android.googlesource.com/platform/build/).
 
-# License
-The scripts and patches are under the [GNU GPL v3.0](LICENSE), like UN1CA. The kernel is under GPL-2.0 and its source is linked above. Samsung and Google apps, libraries, firmware and fonts belong to their owners and are **not** covered by this license. External tools keep their own licenses: [android-tools](https://github.com/nmeum/android-tools), [apktool](https://github.com/iBotPeaches/Apktool), [erofs-utils](https://github.com/sekaiacg/erofs-utils), [img2sdat](https://github.com/xpirt/img2sdat) and [platform_build](https://android.googlesource.com/platform/build/).
-
-Samsung, Galaxy and One UI are trademarks of Samsung Electronics. Android is a trademark of Google LLC. This project is free and is not sold.
+Spidey-ROM is a free, unofficial project. It is not affiliated with or supported by Samsung, Google, Marvel or UN1CA. Samsung, Galaxy and One UI are trademarks of Samsung Electronics. Android is a trademark of Google LLC.
