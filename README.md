@@ -8,14 +8,14 @@
   <img src="https://img.shields.io/badge/status-experimental-e5232e?style=for-the-badge" alt="status: experimental"/>
 </p>
 <p align="center"><b>English</b> • <a href="README.es.md">Español</a></p>
-<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#made-for-you">Features</a> • <a href="#what-works">What works</a> • <a href="#install">Install</a> • <a href="#faq">FAQ</a> • <a href="#credits">Credits</a></p>
+<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#made-for-you">Features</a> • <a href="#what-works">What works</a> • <a href="#download">Download</a> • <a href="#install">Install</a> • <a href="#faq">FAQ</a> • <a href="#credits">Credits</a></p>
 
 ---
 
 Spidey-ROM gives the Exynos Galaxy S21 FE a new life: **One UI 9 on Android 17**, with Now Brief, Galaxy AI and dozens of extra options, on a phone released in 2022.
 
 > [!WARNING]
-> **Experimental.** Tested on a single phone for a short time. Expect bugs, and do not use it on your everyday phone yet. **There is no public download yet.**
+> **Experimental.** Tested on a single phone for a short time. Expect bugs, and do not use it on your everyday phone yet. The [download](#download) is a beta for testers.
 
 ## Galaxy AI
 
@@ -95,6 +95,21 @@ There is also a matching shutdown animation (still to be tested), the spider ico
 
 Check yours in **Settings › About phone › Model number**. The installer also checks it, and stops if it is not an SM-G990E.
 
+## Download
+
+<p align="center"><a href="https://gofile.io/d/UKsmnuy5"><img src="https://img.shields.io/badge/Download-1.0.0%20beta-e5232e?style=for-the-badge" height="42" alt="Download 1.0.0 beta"/></a></p>
+
+| | |
+|---|---|
+| File | `Spidey-ROM_1.0.0_20261222_r9s.zip` (6.76 GB) |
+| Model | Only SM-G990E |
+| SHA-256 | `4bcf0c0a2ee0db0c22cc034ccdd3850edd572bbb60657f0859260785cdd695b5` |
+
+> [!WARNING]
+> This full ZIP has not been installed on a phone yet: the same system was tested in parts. Install it only if you know how to recover your phone.
+
+Check the SHA-256 before installing. On Windows: `Get-FileHash Spidey-ROM_1.0.0_20261222_r9s.zip`
+
 ## Install
 
 > [!CAUTION]
@@ -121,7 +136,7 @@ Check yours in **Settings › About phone › Model number**. The installer also
 
 <details>
 <summary><b>Where is the download?</b></summary>
-<br/>There isn't one yet. Calls, the camera and the fingerprint sensor still need testing. It will be announced in Releases.
+<br/>In the <a href="#download">Download</a> section. It is a beta: calls, the camera and the fingerprint sensor still need testing.
 </details>
 
 <details>

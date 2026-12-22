@@ -8,14 +8,14 @@
   <img src="https://img.shields.io/badge/estado-experimental-e5232e?style=for-the-badge" alt="estado: experimental"/>
 </p>
 <p align="center"><a href="README.md">English</a> • <b>Español</b></p>
-<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#hecha-para-ti">Funciones</a> • <a href="#qué-funciona">Qué funciona</a> • <a href="#instalación">Instalación</a> • <a href="#preguntas-frecuentes">Preguntas</a> • <a href="#créditos">Créditos</a></p>
+<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#hecha-para-ti">Funciones</a> • <a href="#qué-funciona">Qué funciona</a> • <a href="#descarga">Descarga</a> • <a href="#instalación">Instalación</a> • <a href="#preguntas-frecuentes">Preguntas</a> • <a href="#créditos">Créditos</a></p>
 
 ---
 
 Spidey-ROM le da una nueva vida al Galaxy S21 FE Exynos: **One UI 9 con Android 17**, Now Brief, Galaxy AI y decenas de opciones extra, en un teléfono que salió en 2022.
 
 > [!WARNING]
-> **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. **Aún no hay descarga pública.**
+> **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. La [descarga](#descarga) es una beta para probar.
 
 ## Galaxy AI
 
@@ -95,6 +95,21 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 
 Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El instalador también lo comprueba, y se detiene si no es un SM-G990E.
 
+## Descarga
+
+<p align="center"><a href="https://gofile.io/d/UKsmnuy5"><img src="https://img.shields.io/badge/Descargar-1.0.0%20beta-e5232e?style=for-the-badge" height="42" alt="Descargar 1.0.0 beta"/></a></p>
+
+| | |
+|---|---|
+| Archivo | `Spidey-ROM_1.0.0_20261222_r9s.zip` (6,76 GB) |
+| Modelo | Solo SM-G990E |
+| SHA-256 | `4bcf0c0a2ee0db0c22cc034ccdd3850edd572bbb60657f0859260785cdd695b5` |
+
+> [!WARNING]
+> Este ZIP completo todavía no se ha instalado en ningún teléfono: el mismo sistema se probó por partes. Instálalo solo si sabes recuperar tu teléfono.
+
+Comprueba el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0.0_20261222_r9s.zip`
+
 ## Instalación
 
 > [!CAUTION]
@@ -121,7 +136,7 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 
 <details>
 <summary><b>¿Dónde la descargo?</b></summary>
-<br/>Todavía no hay descarga. Falta probar llamadas, cámara y huella. Se anunciará en Releases.
+<br/>En la sección <a href="#descarga">Descarga</a>. Es una beta: falta probar llamadas, cámara y huella.
 </details>
 
 <details>
