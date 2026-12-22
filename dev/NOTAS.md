@@ -10,7 +10,11 @@
 - Respaldo: UN1CA 3.2.1 (One UI 8), que es lo que lleva hoy el teléfono.
 - El cifrado de datos y SELinux enforcing se mantienen (MonsterROM desactiva ambos; no se copia).
 
-## Funciones del S26 Ultra (pendiente, después del primer arranque)
+## Funciones del S26 Ultra
+
+- **Ya incluido:** Now Brief (`Moments`, lo añade `unica/mods/paradigm`), `SamsungAiCore`, `PhotoEditor_AIFull`,
+  `SamsungSmartSuggestions`, Intérprete y `CallAssistant`. El usuario confirmó Now Brief en el teléfono.
+- Pendiente: comparar con el firmware del S26 Ultra (SM-S948B) qué falta de verdad.
 
 - Objetivo: Now Brief (`Moments`), Galaxy AI (`SamsungAiCore`, `PhotoEditor_AIFull`), galería, teclado y Ajustes.
 - Primero ver qué trae ya el S24 FE con One UI 9. Del S26 Ultra solo lo que falte, y del firmware oficial

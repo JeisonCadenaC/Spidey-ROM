@@ -31,7 +31,8 @@ It is a derivative of [UN1CA](https://github.com/salvogiangri/UN1CA) by salvogia
 | Fingerprint | 🧪 Sensor detected, enrolment untested |
 | SIM, calls and mobile data | 🧪 Modem and both slots detected, not tested with a SIM |
 | Custom boot animation | ✅ Working |
-| Galaxy S26 Ultra features (Now Brief and others) | ⏳ Not included |
+| Now Brief | ✅ Included |
+| Galaxy AI: photo editor with object, shadow and reflection eraser, Interpreter, Call assistant, Bixby | 🧪 Included, not every function tested |
 
 **Known issue:** the system hung and restarted itself once during testing. The cause is not known yet.
 
@@ -40,7 +41,7 @@ It is a derivative of [UN1CA](https://github.com/salvogiangri/UN1CA) by salvogia
 - **Vendor:** Galaxy S21 FE, `SM-G990E/THL`, G990EXXSPHZL1
 - **Adaptive colour tone:** Galaxy S24+, `SM-S926B/EUX`
 - **Kernel:** [ChicletKernel](https://github.com/UN1CA/kernel_samsung_exynos2100) (Linux 5.4)
-- **Features:** the [UN1CA](https://github.com/salvogiangri/UN1CA) mods and settings
+- **Features:** the [UN1CA](https://github.com/salvogiangri/UN1CA) mods and settings, including its Galaxy S25 features (Now Brief, Galaxy AI, adaptive colour tone, sounds)
 
 # Installing
 > [!CAUTION]

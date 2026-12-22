@@ -31,7 +31,8 @@ Es un derivado de [UN1CA](https://github.com/salvogiangri/UN1CA), de salvogiangr
 | Huella | 🧪 Sensor detectado; registro sin probar |
 | SIM, llamadas y datos móviles | 🧪 Detecta el módem y las dos ranuras; sin probar con una SIM |
 | Animación de arranque propia | ✅ Funciona |
-| Funciones del Galaxy S26 Ultra (Now Brief y otras) | ⏳ No incluidas |
+| Now Brief | ✅ Incluido |
+| Galaxy AI: editor de fotos con borrador de objetos, sombras y reflejos, Intérprete, asistente de llamadas, Bixby | 🧪 Incluido; no se han probado todas las funciones |
 
 **Fallo conocido:** el sistema se quedó colgado y se reinició solo una vez durante las pruebas. Todavía no se sabe la causa.
 
@@ -40,7 +41,7 @@ Es un derivado de [UN1CA](https://github.com/salvogiangri/UN1CA), de salvogiangr
 - **Vendor:** Galaxy S21 FE, `SM-G990E/THL`, G990EXXSPHZL1
 - **Tono de color adaptable:** Galaxy S24+, `SM-S926B/EUX`
 - **Kernel:** [ChicletKernel](https://github.com/UN1CA/kernel_samsung_exynos2100) (Linux 5.4)
-- **Funciones:** los módulos y ajustes de [UN1CA](https://github.com/salvogiangri/UN1CA)
+- **Funciones:** los módulos y ajustes de [UN1CA](https://github.com/salvogiangri/UN1CA), incluidas sus funciones del Galaxy S25 (Now Brief, Galaxy AI, tono de color adaptable, sonidos)
 
 # Instalación
 > [!CAUTION]
