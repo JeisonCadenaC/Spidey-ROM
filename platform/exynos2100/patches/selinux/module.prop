@@ -1,0 +1,4 @@
+id=selinux
+name=SELinux 30.0 vendor policy
+author=JeisonCadenaC
+description=Restores the 30.0 policy mappings that Android 17 no longer ships.

@@ -174,12 +174,14 @@ PRINT_HEADER()
     SOURCE_FINGERPRINT="$(grep "^source_fingerprint" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     TARGET_FINGERPRINT="$(grep "^target_fingerprint" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
 
-    echo    'ui_print(" ");'
+    PRINT_BANNER
     PRINT_SEPARATOR
     echo -n 'ui_print("'
-    echo -n "UN1CA $ROM_VERSION for $TARGET_NAME"
+    echo -n "$ROM_NAME $ROM_VERSION for $TARGET_NAME"
     echo    '");'
-    echo    'ui_print("Coded by salvo_giangri @XDAforums");'
+    echo    "ui_print(\"By $ROM_AUTHOR\");"
+    echo    'ui_print("Based on UN1CA by salvo_giangri @XDAforums");'
+    echo    'ui_print("and its Android 17 port by Eend15");'
     PRINT_SEPARATOR
     echo -n 'ui_print("'
     echo -n "One UI version: $ONEUI_VERSION"
@@ -191,6 +193,14 @@ PRINT_HEADER()
     echo -n "Target: $TARGET_FINGERPRINT"
     echo    '");'
     PRINT_SEPARATOR
+}
+
+# PRINT_BANNER
+# Returns the ASCII art of unica/banner.txt (40 columns at most) to be used in the updater-script file.
+PRINT_BANNER()
+{
+    # The recovery drops empty lines and edify needs its backslashes and quotes escaped
+    tr -d '\r' < "$SRC_DIR/unica/banner.txt" | sed -e 's/^$/ /' -e 's/[\\"]/\\&/g' -e 's/.*/ui_print("&");/'
 }
 
 # PRINT_SEPARATOR

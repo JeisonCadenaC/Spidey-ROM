@@ -1,0 +1,4 @@
+id=vendor_boot
+name=Vendor boot fixes
+author=JeisonCadenaC
+description=Makes the Android 11 vendor boot with an Android 17 system.

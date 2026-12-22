@@ -8,129 +8,6 @@ if [[ "$(sha1sum "$WORK_DIR/system/system/apex/com.android.bt.apex" | cut -d " "
 fi
 
 # [
-BUILD_APK_IN_APEX()
-{
-    local INPUT_FILE="$1"
-    local OUTPUT_FILE
-
-    if [[ "$INPUT_FILE" == *"javalib"* ]]; then
-        OUTPUT_FILE="$WORK_DIR/system/system/framework/$(basename "$INPUT_FILE")"
-    else
-        OUTPUT_FILE="$WORK_DIR/system/system/${INPUT_FILE/$TMP_DIR\/unknown\/apex_payload\//}"
-    fi
-
-    if [ -d "$APKTOOL_DIR/${OUTPUT_FILE//$WORK_DIR\/system\//}" ]; then
-        LOG "- Building ${INPUT_FILE//$TMP_DIR\/unknown\//}"
-        "$SRC_DIR/scripts/apktool.sh" b "system" "${OUTPUT_FILE//$WORK_DIR\/system\//}" > /dev/null
-        if [[ "$OUTPUT_FILE" == *".jar" ]]; then
-            LOG "- Zipaligning ${INPUT_FILE//$TMP_DIR\/unknown\//}"
-        else
-            LOG "- Signing ${INPUT_FILE//$TMP_DIR\/unknown\//}"
-        fi
-
-        mv -f "$OUTPUT_FILE" "$INPUT_FILE"
-
-        if [[ "$OUTPUT_FILE" == *".apk" ]]; then
-            rm -rf "$(dirname "${APKTOOL_DIR:?}/${OUTPUT_FILE//$WORK_DIR\/system\//}")" "$(dirname "$OUTPUT_FILE")"
-        else
-            rm -rf "${APKTOOL_DIR:?}/${OUTPUT_FILE//$WORK_DIR\/system\//}" "$OUTPUT_FILE"
-        fi
-    fi
-}
-
-BUILD_APEX()
-{
-    LOG "- Building ${1//$WORK_DIR/}"
-
-    mkdir -p "$TMP_DIR/build/apk"
-    cp -a "$TMP_DIR/original/META-INF" "$TMP_DIR/build/apk/META-INF"
-
-    EVAL "apktool b -j \"$(nproc)\" \"$TMP_DIR\""
-
-    mv -f "$TMP_DIR/dist/$(basename "$1")" "$1"
-}
-
-BUILD_PAYLOAD()
-{
-    LOG "- Building apex_payload.img"
-
-    "$SRC_DIR/scripts/build_fs_image.sh" "ext4" --no-avb \
-        -o "$TMP_DIR/unknown/apex_payload.img" -p "system" \
-        "$TMP_DIR/unknown/apex_payload" "$TMP_DIR/unknown/file_context-apex_payload" "$TMP_DIR/unknown/fs_config-apex_payload" \
-        > /dev/null
-    rm -rf "$TMP_DIR/unknown/apex_payload" "$TMP_DIR/unknown/file_context-apex_payload" "$TMP_DIR/unknown/fs_config-apex_payload"
-}
-
-DECODE_APEX()
-{
-    LOG "- Decoding ${1//$WORK_DIR/}"
-    EVAL "apktool d -j \"$(nproc)\" -o \"$TMP_DIR\" -r \"$1\""
-}
-
-DECODE_APK_IN_APEX()
-{
-    local INPUT_FILE="$1"
-    local OUTPUT_FILE
-
-    if [[ "$INPUT_FILE" == *"javalib"* ]]; then
-        OUTPUT_FILE="$WORK_DIR/system/system/framework/$(basename "$INPUT_FILE")"
-    else
-        mkdir -p "$WORK_DIR/system/system/$(dirname "${INPUT_FILE/$TMP_DIR\/unknown\/apex_payload\//}")"
-        OUTPUT_FILE="$WORK_DIR/system/system/${INPUT_FILE/$TMP_DIR\/unknown\/apex_payload\//}"
-    fi
-
-    if [ ! -f "$OUTPUT_FILE" ]; then
-        mv -f "$INPUT_FILE" "$OUTPUT_FILE"
-        LOG "- Decoding ${INPUT_FILE//$TMP_DIR\/unknown\//}"
-        DECODE_APK "system" "${OUTPUT_FILE//$WORK_DIR\/system\//}" > /dev/null
-    fi
-}
-
-EXTRACT_PAYLOAD()
-{
-    LOG_STEP_IN "- Unpacking apex_payload.img"
-
-    # No loop devices (WSL1): read the ext4 payload with debugfs instead of mounting it.
-    if [ ! -e /dev/loop-control ]; then
-        LOG_STEP_OUT
-        EVAL "python3 \"$SRC_DIR/scripts/internal/unpack_ext4_nomount.py\" \"$TMP_DIR/unknown/apex_payload.img\" \"$TMP_DIR/unknown/apex_payload\" \"$TMP_DIR/unknown/fs_config-apex_payload\" \"$TMP_DIR/unknown/file_context-apex_payload\""
-        rm -f "$TMP_DIR/unknown/apex_payload.img"
-        return 0
-    fi
-
-    if ! sudo -n -v &> /dev/null; then
-        LOG "\033[0;33m! Asking user for sudo password\033[0m"
-        if ! sudo -v 2> /dev/null; then
-            ABORT "Root permissions are required to unpack APEX image"
-        fi
-    fi
-
-    LOG_STEP_OUT
-
-    mkdir -p "$TMP_DIR/unknown/apex_payload"
-    mkdir -p "$TMP_DIR/tmp_out"
-    EVAL "sudo mount -o ro \"$TMP_DIR/unknown/apex_payload.img\" \"$TMP_DIR/tmp_out\""
-    EVAL "sudo cp -a -T \"$TMP_DIR/tmp_out\" \"$TMP_DIR/unknown/apex_payload\""
-    sudo chown -hR "$(whoami):$(whoami)" "$TMP_DIR/unknown/apex_payload"
-    if [ -d "$TMP_DIR/unknown/apex_payload/lost+found" ]; then
-        rm -rf "$TMP_DIR/unknown/apex_payload/lost+found"
-    fi
-
-    LOG "- Generating fs_config/file_context for apex_payload.img"
-
-    EVAL "sudo find \"$TMP_DIR/tmp_out\" | sudo xargs -I \"{}\" -P \"$(nproc)\" stat -c \"%n %u %g %a capabilities=0x0\" \"{}\" > \"$TMP_DIR/unknown/fs_config-apex_payload\""
-    EVAL "sudo find \"$TMP_DIR/tmp_out\" | sudo xargs -I \"{}\" -P \"$(nproc)\" sh -c 'echo \"\$1 \$(getfattr -n security.selinux --only-values -h --absolute-names \"\$1\")\"' \"sh\" \"{}\" > \"$TMP_DIR/unknown/file_context-apex_payload\""
-    sort -o "$TMP_DIR/unknown/file_context-apex_payload" "$TMP_DIR/unknown/file_context-apex_payload"
-    sort -o "$TMP_DIR/unknown/fs_config-apex_payload" "$TMP_DIR/unknown/fs_config-apex_payload"
-    sed -i -e "s|$TMP_DIR/tmp_out |/ |g" -e "s|$TMP_DIR/tmp_out||g" "$TMP_DIR/unknown/file_context-apex_payload"
-    sed -i -e "s|\.|\\\.|g" -e "s|\+|\\\+|g" -e "s|\[|\\\[|g" \
-        -e "s|\]|\\\]|g" -e "s|\*|\\\*|g" "$TMP_DIR/unknown/file_context-apex_payload"
-    sed -i -e "s|$TMP_DIR/tmp_out | |g" -e "s|$TMP_DIR/tmp_out/||g" "$TMP_DIR/unknown/fs_config-apex_payload"
-
-    EVAL "sudo umount \"$TMP_DIR/tmp_out\""
-    rm -rf "$TMP_DIR/tmp_out" "$TMP_DIR/unknown/apex_payload.img"
-}
-
 LOG_MISSING_PATCHES()
 {
     local MESSAGE="Missing SPF patches for condition ($1: [${!1}], $2: [${!2}])"
@@ -140,34 +17,6 @@ LOG_MISSING_PATCHES()
     else
         ABORT "${MESSAGE}. Aborting"
     fi
-}
-
-SIGN_APEX()
-{
-    LOG "- Signing ${1//$WORK_DIR/}"
-
-    local CERT_PREFIX="aosp"
-    if $ROM_IS_OFFICIAL; then
-        CERT_PREFIX="unica"
-    fi
-
-    # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/apex_utils.py#394
-    EVAL "signapk -a 4096 --align-file-size \"$SRC_DIR/security/${CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${CERT_PREFIX}_platform.pk8\" \"$1\" \"$1.signed\""
-    mv -f "$1.signed" "$1"
-}
-
-SIGN_PAYLOAD()
-{
-    LOG "- Signing apex_payload.img with AVB"
-
-    local SALT
-    # https://android.googlesource.com/platform/system/apex/+/refs/tags/android-16.0.0_r4/apexer/apexer.py#689
-    SALT="$(sha256sum "$TMP_DIR/unknown/apex_manifest.pb" | cut -d " " -f 1)"
-
-    # https://android.googlesource.com/platform/system/apex/+/refs/tags/android-16.0.0_r4/apexer/apexer.py#682
-    EVAL "avbtool add_hashtree_footer --do_not_generate_fec --algorithm \"SHA256_RSA4096\" --hash_algorithm \"sha256\" --key \"$SRC_DIR/security/avb/testkey_rsa4096.pem\" --prop \"apex.key:com.android.bt\" --salt \"$SALT\" --image \"$TMP_DIR/unknown/apex_payload.img\""
-    # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/common.py#3775
-    EVAL "avbtool extract_public_key --key \"$SRC_DIR/security/avb/testkey_rsa4096.pem\" --output \"$TMP_DIR/unknown/apex_pubkey\""
 }
 # ]
 
@@ -207,8 +56,11 @@ if ! $SOURCE_BLUETOOTH_SUPPORT_A2DP_SBM; then
     if $TARGET_BLUETOOTH_SUPPORT_A2DP_SBM; then
         DECODE_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/app/$BT_APP_DIR/Bluetooth.apk"
         LOG "- Applying \"Enable SUPPORT_A2DP_SBM support\" to apex_payload/app/$BT_APP_DIR/Bluetooth.apk"
-        APPLY_PATCH "system" "system/app/$BT_APP_DIR/Bluetooth.apk" \
-            "$MODPATH/sbm/Bluetooth.apk/0001-Enable-SUPPORT_A2DP_SBM-support.patch" \
+        SMALI_PATCH "system" "system/app/$BT_APP_DIR/Bluetooth.apk" \
+            "smali/com/android/bluetooth/a2dp/A2dpSbmManager.smali" "replace" \
+            '<init>(ZLandroid/media/AudioManager;Lcom/android/bluetooth/btservice/AdapterService;)V' \
+            'iput-boolean p1, p0, Lcom/android/bluetooth/a2dp/A2dpSbmManager;->SUPPORT_A2DP_SBM:Z' \
+            '    const/4 p1, 0x1\n\n    iput-boolean p1, p0, Lcom/android/bluetooth/a2dp/A2dpSbmManager;->SUPPORT_A2DP_SBM:Z' \
             > /dev/null
     fi
 else
@@ -254,11 +106,11 @@ else
 fi
 
 # Disable VaultKeeper support
-# Before: [ldrb w8, [x20, #0x495]; tbnz w8, #0, #+0xa8] (Android 17; Android 16 was 28f7773948050037)
+# Before: [ldrb w8, [x20, #0x4b5]; tbnz w8, #0, #+0xa8] (Android 17; Android 16 was 28f7773948050037)
 # After: [b #0xXXXXXX]
-LOG "- Patching \"8856523948050037\" to \"885652392a000014\" in apex_payload/lib64/libbluetooth_jni.so"
+LOG "- Patching \"88d6523948050037\" to \"88d652392a000014\" in apex_payload/lib64/libbluetooth_jni.so"
 HEX_PATCH "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" \
-    "8856523948050037" "885652392a000014" > /dev/null
+    "88d6523948050037" "88d652392a000014" > /dev/null
 
 # Legacy Broadcom controllers (Exynos9810: BCM4361) answer the Samsung vendor capabilities command with 16 bytes in an
 # older layout. The Android 17 stack maps them onto its 25-byte struct and turns on DBFW/DBFW+ features, then sends
@@ -288,10 +140,28 @@ if [[ "$TARGET_PLATFORM" == "exynos9810" ]]; then
         "08655a391f05007181000054adcd0594" "08655a391f05007104000014adcd0594" > /dev/null
 fi
 
+# The APEX links to the few /system libs it loads. The HIDL libvkmanager.so (see platform/exynos2100/patches/blobs) needs
+# two more than the donor's AIDL one, without them Bluetooth can not load libbluetooth_jni.so and crashes.
+if readelf -d "$WORK_DIR/system/system/lib64/libvkmanager.so" | grep -q "vaultkeeper@2.0.so"; then
+    for f in "libhidlbase.so" "vendor.samsung.hardware.security.vaultkeeper@2.0.so"; do
+        LOG "- Adding $f link to apex_payload/lib64"
+        ln -s "/system/lib64/$f" "$TMP_DIR/unknown/apex_payload/lib64/$f"
+        sed -n "s|^\(.*\)lib64/libvkmanager\.so |\1lib64/$f |p" "$TMP_DIR/unknown/fs_config-apex_payload" \
+            >> "$TMP_DIR/unknown/fs_config-apex_payload.new"
+        sed -n "s|^\(.*\)lib64/libvkmanager\\\\\.so |\1lib64/${f//./\\\\.} |p" "$TMP_DIR/unknown/file_context-apex_payload" \
+            >> "$TMP_DIR/unknown/file_context-apex_payload.new"
+    done
+    for f in "fs_config" "file_context"; do
+        [ "$(wc -l < "$TMP_DIR/unknown/$f-apex_payload.new")" -eq "2" ] || ABORT "libvkmanager.so not found in $f of com.android.bt.apex"
+        cat "$TMP_DIR/unknown/$f-apex_payload.new" >> "$TMP_DIR/unknown/$f-apex_payload"
+        rm -f "$TMP_DIR/unknown/$f-apex_payload.new"
+    done
+fi
+
 BUILD_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/app/$BT_APP_DIR/Bluetooth.apk"
 BUILD_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/javalib/framework-bluetooth.jar"
 BUILD_PAYLOAD
-SIGN_PAYLOAD
+SIGN_PAYLOAD "com.android.bt"
 BUILD_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
 SIGN_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
 
@@ -299,6 +169,4 @@ rm -rf "$TMP_DIR"
 
 unset SOURCE_FIRMWARE_PATH
 unset BT_APP_DIR
-unset -f BUILD_APK_IN_APEX BUILD_APEX BUILD_PAYLOAD \
-    DECODE_APEX DECODE_APK_IN_APEX EXTRACT_PAYLOAD \
-    LOG_MISSING_PATCHES SIGN_APEX SIGN_PAYLOAD
+unset -f LOG_MISSING_PATCHES

@@ -2,6 +2,7 @@
 _LOG() { if $DEBUG; then LOGW "$1"; else ABORT "$1"; fi }
 # ]
 
+SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
 TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
 
 if [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/etc/libnfc-nci.conf" ]; then
@@ -13,6 +14,28 @@ if [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/etc/libnfc-nci_temp.conf" ]
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/libnfc-nci_temp.conf" 0 0 644 "u:object_r:system_file:s0"
 else
     DELETE_FROM_WORK_DIR "system" "system/etc/libnfc-nci_temp.conf"
+fi
+
+# Android 17 has the whole NFC stack (app, framework and libnfc_nci_jni.so) in this APEX. It supports the HIDL HAL, and
+# the older JNI libs in /system would be loaded in place of its own, which crashes com.android.nfc.
+if [ -f "$WORK_DIR/system/system/apex/com.android.nfcservices.capex" ]; then
+    # Settings has the antenna position hardcoded and crashes if the vendor one is different.
+    SOURCE_NFC_ANTPOS="$(GET_PROP "$FW_DIR/$SOURCE_FIRMWARE_PATH/vendor/build.prop" "ro.vendor.nfc.info.antpos")"
+    TARGET_NFC_ANTPOS="$(GET_PROP "vendor" "ro.vendor.nfc.info.antpos")"
+    if [ "$TARGET_NFC_ANTPOS" ] && [[ "$SOURCE_NFC_ANTPOS" != "$TARGET_NFC_ANTPOS" ]]; then
+        SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "smali_classes3/com/samsung/android/settings/nfc/NfcSettings.smali" "replace" \
+            "populateViewForOrientation(Lcom/android/settingslib/widget/LayoutPreference;)V" \
+            "$SOURCE_NFC_ANTPOS" "$TARGET_NFC_ANTPOS"
+        SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "smali_classes3/com/samsung/android/settings/nfc/NfcAntennaGuideDialog.smali" "replace" \
+            "onCreate(Landroid/os/Bundle;)V" \
+            "$SOURCE_NFC_ANTPOS" "$TARGET_NFC_ANTPOS"
+    fi
+
+    unset SOURCE_FIRMWARE_PATH TARGET_FIRMWARE_PATH SOURCE_NFC_ANTPOS TARGET_NFC_ANTPOS
+    unset -f _LOG
+    return 0
 fi
 
 if [ "$(GET_PROP "vendor" "ro.vendor.nfc.feature.chipname")" ]; then
@@ -131,5 +154,5 @@ elif [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_sec_jni.so" 
     fi
 fi
 
-unset TARGET_FIRMWARE_PATH
+unset SOURCE_FIRMWARE_PATH TARGET_FIRMWARE_PATH
 unset -f _LOG

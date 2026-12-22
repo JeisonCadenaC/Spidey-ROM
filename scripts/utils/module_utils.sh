@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # [
+source "$SRC_DIR/scripts/utils/apex_utils.sh"
 source "$SRC_DIR/scripts/utils/smali_utils.sh"
 # ]
 

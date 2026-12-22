@@ -1,0 +1,4 @@
+id=netbpf
+name=Network BPF on kernel 5.4
+author=JeisonCadenaC
+description=Lets the Android 17 network stack start on kernel 5.4.

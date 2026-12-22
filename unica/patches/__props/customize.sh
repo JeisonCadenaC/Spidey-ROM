@@ -1,3 +1,6 @@
+# Build number shown in Settings > About phone
+SET_PROP "system" "ro.build.display.id" "$ROM_NAME $ROM_VERSION by $ROM_AUTHOR"
+
 # Property identifying the UN1CA version
 SET_PROP "system" "ro.unica.version" "$ROM_VERSION"
 EVAL "echo \"ro.unica.version u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""

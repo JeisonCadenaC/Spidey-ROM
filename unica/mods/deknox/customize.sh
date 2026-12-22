@@ -31,6 +31,7 @@ DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.sa
 DELETE_FROM_WORK_DIR "system" "system/etc/permissions/privapp-permissions-com.samsung.android.knox.er.xml"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxERAgent"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxNetworkFilter"
+DELETE_FROM_WORK_DIR "system" "system/priv-app/knoxanalyticsagent"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/knoxvpnproxyhandler"
 
 # DualDAR daemon, only used by DualDAR enterprise workspaces

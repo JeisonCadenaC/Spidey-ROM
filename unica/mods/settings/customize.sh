@@ -88,6 +88,9 @@ while IFS= read -r f; do
     fi
 done < <(find "$MODPATH/SecSettings.apk" -type f)
 
+LOG "- Setting the ROM name to \"$ROM_NAME\" in /system/system/priv-app/SecSettings.apk"
+EVAL "sed -i \"/unica_/s/UN1CA/$ROM_NAME/\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/values\"*\"/strings.xml\""
+
 # Add UN1CA Settings SearchIndexableData registrations
 LOG "- Patching \"smali/com/android/settingslib/search/SearchIndexableResourcesMobile.smali\" in /system/system/priv-app/SecSettings.apk"
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \

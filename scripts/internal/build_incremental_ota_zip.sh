@@ -7,17 +7,8 @@ source "$SRC_DIR/scripts/utils/install_utils.sh" || exit 1
 
 TMP_DIR="$OUT_DIR/target/$TARGET_CODENAME/zip"
 
-PRIVATE_KEY_PATH="$SRC_DIR/security/"
-PUBLIC_KEY_PATH="$SRC_DIR/security/"
-if $ROM_IS_OFFICIAL; then
-    PRIVATE_KEY_PATH+="unica_ota"
-    PUBLIC_KEY_PATH+="unica_ota"
-else
-    PRIVATE_KEY_PATH+="aosp_testkey"
-    PUBLIC_KEY_PATH+="aosp_testkey"
-fi
-PRIVATE_KEY_PATH+=".pk8"
-PUBLIC_KEY_PATH+=".x509.pem"
+PRIVATE_KEY_PATH="$SRC_DIR/security/$ROM_OTA_CERT.pk8"
+PUBLIC_KEY_PATH="$SRC_DIR/security/$ROM_OTA_CERT.x509.pem"
 
 trap 'rm -rf "$TMP_DIR"' EXIT INT
 

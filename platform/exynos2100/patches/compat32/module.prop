@@ -1,0 +1,4 @@
+id=compat32
+name=32-bit vendor runtime
+author=JeisonCadenaC
+description=Restores the 32-bit linker, Bionic and libraries that the stock vendor needs on 64-bit only One UI 9 donors.
