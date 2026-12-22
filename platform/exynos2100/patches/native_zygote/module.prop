@@ -1,0 +1,4 @@
+id=native_zygote
+name=Native zygote on kernel 5.4
+author=JeisonCadenaC
+description=Lets Android 17 start native app processes on kernel 5.4.
