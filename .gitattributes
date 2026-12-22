@@ -16,10 +16,12 @@
 *.png binary
 *.qmg binary
 *.webp binary
+*.zip binary
 
 # ROM-specific prebuilt blobs
 prebuilts/bootable/deprecated-ota/updater binary
 prebuilts/*/*/*/** binary
+unica/mods/bootanim/aosp/** binary
 unica/mods/paradigm/system/** binary
 unica/mods/prophide/system/bin/rezetprop binary
 
