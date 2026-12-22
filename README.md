@@ -85,6 +85,7 @@ There is also a matching shutdown animation (still to be tested), the spider ico
 | **Fingerprint** | 🧪 | Sensor detected; enrolment still to be tested |
 | **Calls, SMS and mobile data** | 🧪 | Modem and both slots detected; still to be tested with a SIM |
 | **Data after a restart with a PIN** | ✅ | Fixed; tested on the phone over two restarts |
+| **Video inside apps** (WhatsApp statuses, TikTok) | 🧪 | Cause found and confirmed on the phone; the fix comes in the next build |
 | **Stability** | 🧪 | Fix for the app freezes installed; still being tested. [Details](#download) |
 
 ## Is my phone compatible?
@@ -172,6 +173,7 @@ Spidey-ROM is made by **[JeisonCadenaC](https://github.com/JeisonCadenaC)**, sta
 | **[Eend15](https://github.com/Eend15/Unofficial-Un1ca-9810)** | The Android 17 port of UN1CA this project starts from |
 | **xfwdrev** and the [kernel contributors](https://github.com/UN1CA/kernel_samsung_exynos2100) | ChicletKernel and the Exynos 2100 patches |
 | **[MonsterROM](https://github.com/devcore94/MonsterROM)** | The SELinux type splits for Android 17 |
+| **[DaDevMikey](https://github.com/DaDevMikey/OneROM)** (OneROM) | Android 17 patches for the S24 FE base: screen resolution, vibration, Knox and system libraries |
 | **AuroraROM** | Reference for the network and 32-bit fixes |
 | **[malick186](https://github.com/malick186/S21-Ultra-5g-SM-G998B-Android-17-OneUI-9.5)** | Reference for VaultKeeper on the S21 Ultra |
 | **[3arthur6](https://github.com/3arthur6/BluetoothLibraryPatcher)** | BluetoothLibraryPatcher |
@@ -211,7 +213,7 @@ source buildenv.sh r9s
 unica make_rom -z
 ```
 
-Create your own signing keys as `security/rom_platform.{pk8,x509.pem}` and `security/rom_ota.{pk8,x509.pem}`. They are private and are never part of this repository, so a build signed with other keys cannot be installed over another one without formatting data.
+Create your own signing keys as `security/rom_platform.{pk8,x509.pem}` and `security/rom_ota.{pk8,x509.pem}`. They are private and are never part of this repository, so a build signed with other keys cannot be installed over another one without formatting data. Without them only `source buildenv.sh --debug r9s` works, which signs with the public AOSP test keys: do not share those builds.
 
 ### How Android 17 was made to boot
 

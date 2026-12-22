@@ -19,7 +19,8 @@ APPLY_MODULE()
     fi
 
     # Resume support (make_rom --resume): modules that already succeeded are skipped.
-    local MARKER="$WORK_DIR/.applied/$(sed "s|^$SRC_DIR/||; s|/|_|g" <<< "$MODPATH")"
+    local MARKER
+    MARKER="$WORK_DIR/.applied/$(sed "s|^$SRC_DIR/||; s|/|_|g" <<< "$MODPATH")"
     if [ -f "$MARKER" ]; then
         return 0
     fi

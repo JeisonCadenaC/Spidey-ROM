@@ -110,6 +110,12 @@
 - OrangeFox se cayó dos veces al instalar (`Unrecoverable System MMU Fault` del controlador de pantalla). Al reintentar,
   el instalador reanudó desde `/cache/recovery/last_command` y dejó 41 archivos dañados. Tras una caída hay que borrar
   ese archivo antes de reinstalar.
+- **Los videos repiten los primeros fotogramas y el audio sigue** (estados de WhatsApp, TikTok). Sin valor en
+  `debug.hwui.renderer`, el `libhwui` original del G990E elige OpenGL y el del donante, Vulkan. Con Vulkan y el
+  controlador Mali r38, los videos comprimidos (SBWC) dibujados dentro de la app (TextureView) no se refrescan. Con
+  varios decodificadores abiertos no se comprime y el fallo desaparece. Comprobado con el mismo estado: Vulkan falla,
+  OpenGL va bien. `ro.hwui.use_vulkan` no sirve, `libhwui` no la lee. Arreglo: `platform/exynos2100/patches/hwui_opengl`.
+  El interruptor de Vulkan de los ajustes de la ROM hace volver el fallo.
 - ADB no responde con la pantalla apagada: el teléfono está dormido, no colgado.
 
 ## Pendiente de investigar

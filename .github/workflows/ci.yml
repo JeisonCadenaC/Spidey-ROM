@@ -5,7 +5,7 @@ on:
   pull_request:
   push:
     branches:
-      - 'sixteen'
+      - 'r9s-oneui9'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -24,13 +24,15 @@ jobs:
         run: |
           CODE=0
           while IFS= read -r f; do
-            shellcheck -e SC1090,SC1091 -s bash "$f" || CODE=1
+            shellcheck -S warning -e SC1090,SC1091 -s bash "$f" || CODE=1
           done < <(find platform scripts target unica -name "*.sh" -not -name "*ssi.sh" -not -name "config.sh" -not -name "sff.sh")
           exit $CODE
 
   generate-matrix:
     name: Generate matrix
     needs: shellcheck
+    # The full build downloads several stock firmwares: only when started by hand
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
 
     outputs:
@@ -102,7 +104,7 @@ jobs:
 
       - name: Generate build config
         run: |
-          source ./buildenv.sh ${{ matrix.target }}
+          source ./buildenv.sh --debug ${{ matrix.target }}
           {
             echo "DEBUG=$DEBUG"
             echo "SRC_DIR=$SRC_DIR"

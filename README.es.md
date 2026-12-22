@@ -85,6 +85,7 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 | **Huella** | 🧪 | Sensor detectado; falta probar el registro |
 | **Llamadas, SMS y datos móviles** | 🧪 | Detecta el módem y las dos ranuras; falta probar con una SIM |
 | **Datos tras reiniciar con PIN** | ✅ | Corregido; probado en el teléfono en dos reinicios |
+| **Video dentro de las apps** (estados de WhatsApp, TikTok) | 🧪 | Causa encontrada y confirmada en el teléfono; el arreglo va en la próxima compilación |
 | **Estabilidad** | 🧪 | Arreglo de los congelamientos instalado; seguimos probándolo. [Más detalles](#descarga) |
 
 ## ¿Mi teléfono es compatible?
@@ -172,6 +173,7 @@ Spidey-ROM la hace **[JeisonCadenaC](https://github.com/JeisonCadenaC)**, sobre 
 | **[Eend15](https://github.com/Eend15/Unofficial-Un1ca-9810)** | El port de UN1CA a Android 17 del que parte este proyecto |
 | **xfwdrev** y los [colaboradores del kernel](https://github.com/UN1CA/kernel_samsung_exynos2100) | ChicletKernel y los parches de Exynos 2100 |
 | **[MonsterROM](https://github.com/devcore94/MonsterROM)** | La división de tipos de SELinux para Android 17 |
+| **[DaDevMikey](https://github.com/DaDevMikey/OneROM)** (OneROM) | Parches de Android 17 para la base del S24 FE: resolución de pantalla, vibración, Knox y bibliotecas del sistema |
 | **AuroraROM** | Referencia para los arreglos de red y de 32 bits |
 | **[malick186](https://github.com/malick186/S21-Ultra-5g-SM-G998B-Android-17-OneUI-9.5)** | Referencia para VaultKeeper en el S21 Ultra |
 | **[3arthur6](https://github.com/3arthur6/BluetoothLibraryPatcher)** | BluetoothLibraryPatcher |
@@ -211,7 +213,7 @@ source buildenv.sh r9s
 unica make_rom -z
 ```
 
-Crea tus propias claves de firma en `security/rom_platform.{pk8,x509.pem}` y `security/rom_ota.{pk8,x509.pem}`. Son privadas y nunca forman parte de este repositorio, así que una versión firmada con otras claves no se puede instalar encima sin formatear los datos.
+Crea tus propias claves de firma en `security/rom_platform.{pk8,x509.pem}` y `security/rom_ota.{pk8,x509.pem}`. Son privadas y nunca forman parte de este repositorio, así que una versión firmada con otras claves no se puede instalar encima sin formatear los datos. Sin ellas solo funciona `source buildenv.sh --debug r9s`, que firma con las claves públicas de prueba de AOSP: no compartas esas versiones.
 
 ### Cómo se logró que Android 17 arrancara
 

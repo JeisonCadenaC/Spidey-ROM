@@ -1,0 +1,4 @@
+id=hwui_opengl
+name=OpenGL app renderer
+author=JeisonCadenaC
+description=Draws apps with OpenGL by default, like the stock Exynos 2100 firmware.
