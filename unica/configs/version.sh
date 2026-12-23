@@ -6,7 +6,7 @@
 # Only the below variable(s) need to be changed!
 VERSION_MAJOR=1
 VERSION_MINOR=0
-VERSION_PATCH=0
+VERSION_PATCH=1
 
 ROM_NAME="Spidey-ROM"
 ROM_AUTHOR="JeisonCadenaC"

@@ -15,7 +15,7 @@
 Spidey-ROM le da una nueva vida al Galaxy S21 FE Exynos: **One UI 9 con Android 17**, Now Brief, Galaxy AI y decenas de opciones extra, en un teléfono que salió en 2022.
 
 > [!WARNING]
-> **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. **La descarga de la 1.0.0 está [retirada](#descarga)** por un fallo grave.
+> **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. Si tienes la 1.0.0, [actualiza a la 1.0.1](#descarga): la primera versión tenía un fallo grave.
 
 ## Galaxy AI
 
@@ -85,7 +85,7 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 | **Huella** | 🧪 | Sensor detectado; falta probar el registro |
 | **Llamadas, SMS y datos móviles** | 🧪 | Detecta el módem y las dos ranuras; falta probar con una SIM |
 | **Datos tras reiniciar con PIN** | ✅ | Corregido; probado en el teléfono en dos reinicios |
-| **Video dentro de las apps** (estados de WhatsApp, TikTok) | 🧪 | Causa encontrada y confirmada en el teléfono; el arreglo va en la próxima compilación |
+| **Video dentro de las apps** (estados de WhatsApp, TikTok) | ✅ | Corregido en la 1.0.1; probado en el teléfono |
 | **Estabilidad** | 🧪 | Arreglo de los congelamientos instalado; seguimos probándolo. [Más detalles](#descarga) |
 
 ## ¿Mi teléfono es compatible?
@@ -99,13 +99,25 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 
 ## Descarga
 
-> [!CAUTION]
-> **La 1.0.0 está retirada. No la instales.** Las apps pueden dejar de abrirse y el teléfono puede reiniciarse solo. Si tienes bloqueo de pantalla, al reiniciar acepta el PIN, pero se queda en «Iniciando teléfono» y no abre tus datos.
+**Spidey-ROM 1.0.1 beta** para el SM-G990E • 6,53 GB • [Notas de la versión](docs/releases/1.0.1.es.md)
 
-- **Datos que no se abren:** corregido. La ROM le enviaba al servicio de almacenamiento una ficha extra que la versión del S24 FE rechaza, así que nunca llegaba a probar la clave. Los datos no se dañan: en nuestro teléfono de pruebas volvieron a abrirse sin formatear.
-- **Congelamientos:** corregido en el código, seguimos probándolo. La forma nueva de Android 17 de iniciar algunos procesos consulta tres permisos que no existen en el kernel 5.4. El proceso se cerraba y el sistema se quedaba esperándolo.
-- **Si ya instalaste la 1.0.0:** copia lo que puedas y no formatees. La próxima versión está pensada para instalarse encima.
-- **Próxima versión:** todavía no hay fecha. El enlace volverá aquí cuando terminen las pruebas. Los arreglos ya están en el código: [`vold_token`](platform/exynos2100/patches/vold_token) y [`native_zygote`](platform/exynos2100/patches/native_zygote).
+<p align="center"><a href="https://gofile.io/d/MQhZKgF4"><img src="https://img.shields.io/badge/Descargar-1.0.1_beta-e11d2e?style=for-the-badge&logo=android&logoColor=white" height="42" alt="Descargar Spidey-ROM 1.0.1"/></a></p>
+
+| Archivo | `Spidey-ROM_1.0.1_20261222_r9s.zip` |
+|---|---|
+| **SHA-256** | `355304ebd50fd179d61aaa734c0bda57f74e855d020f3157aa79c0e7d307fa27` |
+
+Compara el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0.1_20261222_r9s.zip`.
+
+**Qué corrige la 1.0.1**
+
+- **Datos que no se abrían al reiniciar con PIN:** corregido y probado en el teléfono. La ROM le enviaba al servicio de almacenamiento una ficha extra que la versión del S24 FE rechaza, así que nunca llegaba a probar la clave.
+- **Video que se repetía dentro de las apps:** corregido y probado en el teléfono.
+- **Apps que dejaban de abrirse y reinicios:** arreglo incluido, seguimos probándolo. La forma nueva de Android 17 de iniciar algunos procesos consulta tres permisos que no existen en el kernel 5.4.
+- **Depuración USB:** ahora pide autorización, como en el firmware original.
+
+> [!WARNING]
+> **¿Sigues en la 1.0.0? Instala la 1.0.1 encima, sin formatear.** La 1.0.0 se retiró: las apps pueden dejar de abrirse, el teléfono puede reiniciarse solo y, con bloqueo de pantalla, tus datos no se abren al reiniciar. Los datos no se dañan. Antes, copia lo que puedas.
 
 <p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Hilo-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="Hilo en XDA"/></a></p>
 
@@ -125,7 +137,7 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 **Pasos**
 
 1. Entra al recovery e instala el ZIP.
-2. Si vienes de otra ROM o de la original: **Format Data**. Esto borra todo el contenido del teléfono.
+2. Si vienes de Spidey-ROM 1.0.0, no formatees. Si vienes de otra ROM o de la original: **Format Data**. Esto borra todo el contenido del teléfono.
 3. Reinicia. El primer arranque tarda unos minutos; deja trabajar a la araña.
 
 > [!IMPORTANT]
@@ -135,7 +147,7 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 
 <details>
 <summary><b>¿Dónde la descargo?</b></summary>
-<br/>La versión 1.0.0 se retiró por un fallo grave. Lee la sección <a href="#descarga">Descarga</a>.
+<br/>En la sección <a href="#descarga">Descarga</a>. La versión actual es la 1.0.1 beta; la 1.0.0 se retiró por un fallo grave.
 </details>
 
 <details>

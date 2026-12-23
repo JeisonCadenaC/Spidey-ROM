@@ -116,6 +116,9 @@
   varios decodificadores abiertos no se comprime y el fallo desaparece. Comprobado con el mismo estado: Vulkan falla,
   OpenGL va bien. `ro.hwui.use_vulkan` no sirve, `libhwui` no la lee. Arreglo: `platform/exynos2100/patches/hwui_opengl`.
   El interruptor de Vulkan de los ajustes de la ROM hace volver el fallo.
+- **La 1.0.0 se publicó desde una compilación `--debug`**: ADB sin autorización (`ro.adb.secure=0`), ADB al arrancar,
+  registro del kernel y `persist.log.semlevel=0xFFFFFFFF` (unas 1500 líneas por segundo). Una versión pública se compila
+  siempre sin `--debug`. Comprobarlo en los `build.prop` antes de publicar.
 - ADB no responde con la pantalla apagada: el teléfono está dormido, no colgado.
 
 ## Pendiente de investigar
