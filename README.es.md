@@ -17,7 +17,7 @@ Spidey-ROM le da una nueva vida al Galaxy S21 FE Exynos: **One UI 9 con Android 
 > [!WARNING]
 > **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. Si tienes una versión anterior, [actualiza a la 1.0.2](#descarga).
 
-## Galaxy AI
+<h2 id="galaxy-ai"><a href="#galaxy-ai"><img src="readme-res/banners/galaxy-ai.png" width="100%" alt="Galaxy AI"/></a></h2>
 
 La IA es el corazón de esta ROM. Estas son las funciones que incluye:
 
@@ -44,7 +44,7 @@ La IA es el corazón de esta ROM. Estas son las funciones que incluye:
 > [!NOTE]
 > Muchas funciones de IA necesitan una cuenta de Samsung o de Google e internet, y dependen de tu idioma y región. Las que están hechas para chips más nuevos pueden no funcionar en el Exynos 2100.
 
-## Hecha para ti
+<h2 id="hecha-para-ti"><a href="#hecha-para-ti"><img src="readme-res/banners/hecha-para-ti.png" width="100%" alt="Hecha para ti"/></a></h2>
 
 Además de One UI 9, Spidey-ROM suma los extras de UN1CA. Los activas y desactivas desde su propio menú en Ajustes:
 
@@ -61,7 +61,7 @@ Además de One UI 9, Spidey-ROM suma los extras de UN1CA. Los activas y desactiv
 
 <p align="center"><sub>Estos extras vienen incluidos; todavía no se han probado todos en el S21 FE.</sub></p>
 
-## Con su propio estilo
+<h2 id="con-su-propio-estilo"><a href="#con-su-propio-estilo"><img src="readme-res/banners/con-su-propio-estilo.png" width="100%" alt="Con su propio estilo"/></a></h2>
 
 <img src="readme-res/spidey-rom-boot.webp" width="220" align="right" alt="Animación de arranque: una araña roja, el nombre Spidey ROM y Powered by JeisonCadenaC"/>
 
@@ -71,7 +71,7 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 
 <br clear="both"/>
 
-## Qué funciona
+<h2 id="qué-funciona"><a href="#qué-funciona"><img src="readme-res/banners/que-funciona.png" width="100%" alt="Qué funciona"/></a></h2>
 
 | Parte | | Estado |
 |---|:---:|---|
@@ -86,11 +86,14 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 | **Rodear para buscar** | ✅ | Funciona |
 | **Huella** | ✅ | Funciona |
 | **Llamadas, SMS y datos móviles** | 🧪 | Detecta el módem y las dos ranuras; falta probar con una SIM |
+| **Samsung Health, Carpeta segura y Samsung Cloud** | 🧪 | KnoxPatch viene integrado para que funcionen con Knox desactivado; falta probarlo |
+| **Samsung Wallet (Samsung Pay) y Samsung Pass** | ❌ | No funcionan con Knox desactivado, y KnoxPatch no puede recuperarlos |
+| **Google Wallet** | ❌ | Los pagos sin contacto no funcionan |
 | **Datos tras reiniciar con PIN** | ✅ | Corregido; probado en el teléfono en dos reinicios |
 | **Video dentro de las apps** (estados de WhatsApp, TikTok) | ✅ | Corregido en la 1.0.1; probado en el teléfono |
 | **Estabilidad** | 🧪 | Congelamientos y reinicios corregidos en la 1.0.1; probada en un solo teléfono. Se reinició una vez en la 1.0.2; mira los [fallos conocidos](docs/releases/1.0.2.es.md#fallos-conocidos) |
 
-## ¿Mi teléfono es compatible?
+<h2 id="mi-teléfono-es-compatible"><a href="#mi-teléfono-es-compatible"><img src="readme-res/banners/mi-telefono-es-compatible.png" width="100%" alt="¿Mi teléfono es compatible?"/></a></h2>
 
 | Modelo | Compatible |
 |---|---|
@@ -99,11 +102,11 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 
 Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El instalador también lo comprueba, y se detiene si no es un SM-G990E.
 
-## Descarga
+<h2 id="descarga"><a href="#descarga"><img src="readme-res/banners/descarga.png" width="100%" alt="Descarga"/></a></h2>
 
 **Spidey-ROM 1.0.2 beta** para el SM-G990E • 6,47 GB • [Notas de la versión](docs/releases/1.0.2.es.md)
 
-<p align="center"><a href="https://gofile.io/d/g4fZ9LzY"><img src="https://img.shields.io/badge/Descargar-1.0.2_beta-e11d2e?style=for-the-badge&logo=android&logoColor=white" height="42" alt="Descargar Spidey-ROM 1.0.2"/></a></p>
+<p align="center"><a href="https://gofile.io/d/g4fZ9LzY"><img src="readme-res/banners/descargar-1.0.2.png" width="420" alt="Descargar Spidey-ROM 1.0.2"/></a></p>
 
 | Archivo | `Spidey-ROM_1.0.2_20261224_r9s.zip` |
 |---|---|
@@ -122,9 +125,9 @@ Lo que corrigió la 1.0.1 está en sus [notas](docs/releases/1.0.1.es.md).
 > [!WARNING]
 > **¿Sigues en la 1.0.0? Instala la 1.0.2 encima, sin formatear.** La 1.0.0 se retiró: las apps pueden dejar de abrirse, el teléfono puede reiniciarse solo y, con bloqueo de pantalla, tus datos no se abren al reiniciar. Los datos no se dañan. Antes, copia lo que puedas.
 
-<p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Hilo-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="Hilo en XDA"/></a></p>
+<p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="readme-res/banners/hilo-xda.png" width="420" alt="Hilo en XDA"/></a></p>
 
-## Cambios
+<h2 id="cambios"><a href="#cambios"><img src="readme-res/banners/cambios.png" width="100%" alt="Cambios"/></a></h2>
 
 <details open>
 <summary><b>1.0.2 beta (2026-12-24)</b></summary>
@@ -150,7 +153,7 @@ Lo que corrigió la 1.0.1 está en sus [notas](docs/releases/1.0.1.es.md).
 
 La **1.0.0 beta** se retiró; sus [notas](docs/releases/1.0.0.es.md) explican por qué.
 
-## Instalación
+<h2 id="instalación"><a href="#instalación"><img src="readme-res/banners/instalacion.png" width="100%" alt="Instalación"/></a></h2>
 
 > [!CAUTION]
 > Instalar una ROM puede borrar tus datos o dejar el teléfono inservible, y desbloquear el bootloader **desactiva Knox para siempre**: Samsung Pay y Carpeta segura podrían no volver a funcionar ni con el firmware original. Lo haces bajo tu propio riesgo.
@@ -172,7 +175,7 @@ La **1.0.0 beta** se retiró; sus [notas](docs/releases/1.0.0.es.md) explican po
 > [!IMPORTANT]
 > No instales con Odin el firmware completo G990EXXSPHZL1 solo para usar esta ROM: sube la revisión del bootloader y no se puede deshacer.
 
-## Preguntas frecuentes
+<h2 id="preguntas-frecuentes"><a href="#preguntas-frecuentes"><img src="readme-res/banners/preguntas-frecuentes.png" width="100%" alt="Preguntas frecuentes"/></a></h2>
 
 <details>
 <summary><b>¿Dónde la descargo?</b></summary>
@@ -181,7 +184,7 @@ La **1.0.0 beta** se retiró; sus [notas](docs/releases/1.0.0.es.md) explican po
 
 <details>
 <summary><b>¿Funcionan las apps de bancos y Google Wallet?</b></summary>
-<br/>No está garantizado. El bootloader está desbloqueado, así que algunas apps pueden negarse a funcionar.
+<br/>Samsung Wallet (Samsung Pay) y los pagos sin contacto con Google Wallet no funcionan. Las apps de bancos no están garantizadas: el bootloader está desbloqueado y algunas pueden negarse a funcionar.
 </details>
 
 <details>
@@ -204,7 +207,7 @@ La **1.0.0 beta** se retiró; sus [notas](docs/releases/1.0.0.es.md) explican po
 <br/>Cuéntalo en el <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">hilo de XDA</a> o abre un <a href="https://github.com/JeisonCadenaC/Spidey-ROM/issues">issue</a> con tu modelo, qué estabas haciendo y la hora. Por favor, no lo reportes a UN1CA ni a Samsung.
 </details>
 
-## Créditos
+<h2 id="créditos"><a href="#créditos"><img src="readme-res/banners/creditos.png" width="100%" alt="Créditos"/></a></h2>
 
 Spidey-ROM la hace **[JeisonCadenaC](https://github.com/JeisonCadenaC)**, sobre el trabajo de muchas personas. Gracias a todas. ❤️
 
@@ -226,7 +229,7 @@ Spidey-ROM la hace **[JeisonCadenaC](https://github.com/JeisonCadenaC)**, sobre 
 
 ---
 
-## Detalles técnicos
+<h2 id="detalles-técnicos"><a href="#detalles-técnicos"><img src="readme-res/banners/detalles-tecnicos.png" width="100%" alt="Detalles técnicos"/></a></h2>
 
 De aquí en adelante, para desarrolladores y curiosos.
 
