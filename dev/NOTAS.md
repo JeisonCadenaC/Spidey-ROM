@@ -198,3 +198,15 @@
 ## Compilar
 
 `dev\unica.ps1` compila en Docker; el árbol y la salida viven en el volumen `un1ca-r9s`, no en esta carpeta.
+
+### Reinicio del 24 dic 2026 (1.0.2), por el micrófono de activación por voz
+
+El teléfono se reinició a las 17:46 al pasar de la cámara trasera a la frontal. El arranque siguiente dice
+`RESET CAUSE - WATCHDOG RESET` y guarda la última línea del kernel:
+`debug-snapshot dss: Caller: vts_error_handler+0x140/0x540 [snd_soc_samsung_vts], WDTRESET right now!`.
+VTS es el chip que escucha "Hey Google" y "Hi Bixby". Al cambiar de cámara, los dos modelos se pararon y se
+rearmaron varias veces en un segundo (dos en 2 ms, justo antes del corte). La app Cámara también escuchaba
+con su propia orden de voz. Los tamaños de la cámara eran iguales que en la apertura que salió bien 18 s antes.
+
+Demostrado: quién pidió el reinicio. Sin demostrar: que lo provoquen los rearmes seguidos, y que baste con
+apagar una de las dos activaciones. El kernel es el mismo de la 1.0.1.

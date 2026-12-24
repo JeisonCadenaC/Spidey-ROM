@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/estado-experimental-e5232e?style=for-the-badge" alt="estado: experimental"/>
 </p>
 <p align="center"><a href="README.md">English</a> • <b>Español</b></p>
-<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#hecha-para-ti">Funciones</a> • <a href="#qué-funciona">Qué funciona</a> • <a href="#descarga">Descarga</a> • <a href="#instalación">Instalación</a> • <a href="#preguntas-frecuentes">Preguntas</a> • <a href="#créditos">Créditos</a> • <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">XDA</a></p>
+<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#hecha-para-ti">Funciones</a> • <a href="#qué-funciona">Qué funciona</a> • <a href="#descarga">Descarga</a> • <a href="#cambios">Cambios</a> • <a href="#instalación">Instalación</a> • <a href="#preguntas-frecuentes">Preguntas</a> • <a href="#créditos">Créditos</a> • <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">XDA</a></p>
 
 ---
 
@@ -24,18 +24,18 @@ La IA es el corazón de esta ROM. Estas son las funciones que incluye:
 <table>
 <tr>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/brief.svg" width="72" alt=""/><br/><b>Now Brief</b> ✅<br/><sub>Tu día de un vistazo: clima, calendario y sugerencias, de la mañana a la noche.</sub></td>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/photo.svg" width="72" alt=""/><br/><b>Asistente de fotos</b> 🧪<br/><sub>Borra personas y objetos, quita sombras y reflejos, y mueve cosas dentro de una foto.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/photo.svg" width="72" alt=""/><br/><b>Asistente de fotos</b> ✅<br/><sub>Borra personas y objetos, quita sombras y reflejos, y mueve cosas dentro de una foto.</sub></td>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/audio.svg" width="72" alt=""/><br/><b>Borrador de audio</b> ✅<br/><sub>Baja el ruido y deja las voces, en vivo, en YouTube, Instagram o TikTok. Puede dar tirones.</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/translate.svg" width="72" alt=""/><br/><b>Intérprete</b> 🧪<br/><sub>Dos personas, dos idiomas y una conversación traducida al momento.</sub></td>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/call.svg" width="72" alt=""/><br/><b>Asistente de llamadas</b> 🧪<br/><sub>Traduce tus llamadas en vivo o contéstalas escribiendo.</sub></td>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/write.svg" width="72" alt=""/><br/><b>Asistente de escritura</b> 🧪<br/><sub>Corrige, reescribe, resume o traduce desde el teclado Samsung.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/write.svg" width="72" alt=""/><br/><b>Asistente de escritura</b> ✅<br/><sub>Corrige, reescribe, resume o traduce desde el teclado Samsung.</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/draw.svg" width="72" alt=""/><br/><b>Asistente de dibujo</b> 🧪<br/><sub>Convierte un garabato o una frase en una imagen.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/draw.svg" width="72" alt=""/><br/><b>Asistente de dibujo</b> ✅<br/><sub>Convierte un garabato o una frase en una imagen.</sub></td>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/search.svg" width="72" alt=""/><br/><b>Búsqueda inteligente</b> 🧪<br/><sub>Encuentra un ajuste describiendo lo que quieres hacer.</sub></td>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/privacy.svg" width="72" alt=""/><br/><b>Bixby y Google</b> 🧪<br/><sub>Bixby y la app de Google, listos desde el primer arranque.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/privacy.svg" width="72" alt=""/><br/><b>Bixby y Google</b> ✅<br/><sub>Bixby y la app de Google, listos desde el primer arranque.</sub></td>
 </tr>
 </table>
 
@@ -84,11 +84,11 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 | **Cámaras** | ✅ | Funcionan: fotos y video, frontal y trasera |
 | **Borrador de audio en otras apps** | ✅ | Funciona, con algunos tirones |
 | **Rodear para buscar** | ✅ | Funciona |
-| **Huella** | 🧪 | Sensor detectado; falta probar el registro |
+| **Huella** | ✅ | Funciona |
 | **Llamadas, SMS y datos móviles** | 🧪 | Detecta el módem y las dos ranuras; falta probar con una SIM |
 | **Datos tras reiniciar con PIN** | ✅ | Corregido; probado en el teléfono en dos reinicios |
 | **Video dentro de las apps** (estados de WhatsApp, TikTok) | ✅ | Corregido en la 1.0.1; probado en el teléfono |
-| **Estabilidad** | 🧪 | Congelamientos y reinicios corregidos en la 1.0.1; probada en un solo teléfono. [Más detalles](#descarga) |
+| **Estabilidad** | 🧪 | Congelamientos y reinicios corregidos en la 1.0.1; probada en un solo teléfono. Se reinició una vez en la 1.0.2; mira los [fallos conocidos](docs/releases/1.0.2.es.md#fallos-conocidos) |
 
 ## ¿Mi teléfono es compatible?
 
@@ -103,8 +103,7 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 
 **Spidey-ROM 1.0.2 beta** para el SM-G990E • 6,47 GB • [Notas de la versión](docs/releases/1.0.2.es.md)
 
-> [!NOTE]
-> El ZIP de la 1.0.2 se está subiendo; el enlace estará aquí pronto. Mientras tanto, puedes usar la [1.0.1](https://gofile.io/d/MQhZKgF4) ([notas y SHA-256](docs/releases/1.0.1.es.md)).
+<p align="center"><a href="https://gofile.io/d/g4fZ9LzY"><img src="https://img.shields.io/badge/Descargar-1.0.2_beta-e11d2e?style=for-the-badge&logo=android&logoColor=white" height="42" alt="Descargar Spidey-ROM 1.0.2"/></a></p>
 
 | Archivo | `Spidey-ROM_1.0.2_20261224_r9s.zip` |
 |---|---|
@@ -124,6 +123,32 @@ Lo que corrigió la 1.0.1 está en sus [notas](docs/releases/1.0.1.es.md).
 > **¿Sigues en la 1.0.0? Instala la 1.0.2 encima, sin formatear.** La 1.0.0 se retiró: las apps pueden dejar de abrirse, el teléfono puede reiniciarse solo y, con bloqueo de pantalla, tus datos no se abren al reiniciar. Los datos no se dañan. Antes, copia lo que puedas.
 
 <p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Hilo-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="Hilo en XDA"/></a></p>
+
+## Cambios
+
+<details open>
+<summary><b>1.0.2 beta (2026-12-24)</b></summary>
+
+- Nuevo: Borrador de audio para el sonido de otras apps (YouTube, Instagram, TikTok y más), en el panel rápido mientras suena un video. Trabaja en el procesador, así que puede dar tirones o calentar el teléfono
+- Corregido: la app Cámara de Samsung le pedía a la frontal un tamaño de foto que no tiene, y las dos cámaras quedaban en negro
+- Corregido: Android 17 bloqueaba el cambio de modelo que usan Google Fotos, Play Integrity y las opciones de juegos. Que Google Fotos dé espacio ilimitado sigue dependiendo de Google
+
+</details>
+
+<details>
+<summary><b>1.0.1 beta (2026-12-22)</b></summary>
+
+- Corregido: con bloqueo de pantalla, los datos no se abrían al reiniciar
+- Corregido: las apps dejaban de abrirse, y el sistema se congelaba y se reiniciaba solo
+- Corregido: los videos dentro de las apps repetían los primeros fotogramas mientras el audio seguía
+- Seguridad: la 1.0.0 era una compilación de prueba, con la depuración USB activada y sin pedir autorización. Esta usa los valores originales de Samsung
+- Menos registros del sistema, como en el firmware original
+- Quitado el enlace a UN1CA Updates de Ajustes
+- El ZIP está firmado
+
+</details>
+
+La **1.0.0 beta** se retiró; sus [notas](docs/releases/1.0.0.es.md) explican por qué.
 
 ## Instalación
 

@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/status-experimental-e5232e?style=for-the-badge" alt="status: experimental"/>
 </p>
 <p align="center"><b>English</b> • <a href="README.es.md">Español</a></p>
-<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#made-for-you">Features</a> • <a href="#what-works">What works</a> • <a href="#download">Download</a> • <a href="#install">Install</a> • <a href="#faq">FAQ</a> • <a href="#credits">Credits</a> • <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">XDA</a></p>
+<p align="center"><a href="#galaxy-ai">Galaxy AI</a> • <a href="#made-for-you">Features</a> • <a href="#what-works">What works</a> • <a href="#download">Download</a> • <a href="#changelog">Changelog</a> • <a href="#install">Install</a> • <a href="#faq">FAQ</a> • <a href="#credits">Credits</a> • <a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/">XDA</a></p>
 
 ---
 
@@ -24,18 +24,18 @@ The AI is the heart of this ROM. These are the functions included:
 <table>
 <tr>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/brief.svg" width="72" alt=""/><br/><b>Now Brief</b> ✅<br/><sub>Your day at a glance: weather, calendar and suggestions, morning to night.</sub></td>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/photo.svg" width="72" alt=""/><br/><b>Photo assist</b> 🧪<br/><sub>Erase people and objects, remove shadows and reflections, and move things in a photo.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/photo.svg" width="72" alt=""/><br/><b>Photo assist</b> ✅<br/><sub>Erase people and objects, remove shadows and reflections, and move things in a photo.</sub></td>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/audio.svg" width="72" alt=""/><br/><b>Audio eraser</b> ✅<br/><sub>Lower the noise and keep the voices, live, in YouTube, Instagram or TikTok. It may stutter.</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/translate.svg" width="72" alt=""/><br/><b>Interpreter</b> 🧪<br/><sub>Two people, two languages, one conversation translated on the spot.</sub></td>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/call.svg" width="72" alt=""/><br/><b>Call assist</b> 🧪<br/><sub>Live translation of your calls, and calls you answer by text.</sub></td>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/write.svg" width="72" alt=""/><br/><b>Writing assist</b> 🧪<br/><sub>Fix, rewrite, summarise or translate from the Samsung keyboard.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/write.svg" width="72" alt=""/><br/><b>Writing assist</b> ✅<br/><sub>Fix, rewrite, summarise or translate from the Samsung keyboard.</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/draw.svg" width="72" alt=""/><br/><b>Drawing assist</b> 🧪<br/><sub>Turn a quick sketch or a sentence into an image.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/draw.svg" width="72" alt=""/><br/><b>Drawing assist</b> ✅<br/><sub>Turn a quick sketch or a sentence into an image.</sub></td>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/search.svg" width="72" alt=""/><br/><b>Smart search</b> 🧪<br/><sub>Find a setting by describing what you want to do.</sub></td>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/privacy.svg" width="72" alt=""/><br/><b>Bixby and Google</b> 🧪<br/><sub>Bixby and the Google app, ready from the first boot.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/privacy.svg" width="72" alt=""/><br/><b>Bixby and Google</b> ✅<br/><sub>Bixby and the Google app, ready from the first boot.</sub></td>
 </tr>
 </table>
 
@@ -84,11 +84,11 @@ There is also a matching shutdown animation (still to be tested), the spider ico
 | **Cameras** | ✅ | Working: photos and video, front and rear |
 | **Audio eraser in other apps** | ✅ | Working, with some stutter |
 | **Circle to Search** | ✅ | Working |
-| **Fingerprint** | 🧪 | Sensor detected; enrolment still to be tested |
+| **Fingerprint** | ✅ | Working |
 | **Calls, SMS and mobile data** | 🧪 | Modem and both slots detected; still to be tested with a SIM |
 | **Data after a restart with a PIN** | ✅ | Fixed; tested on the phone over two restarts |
 | **Video inside apps** (WhatsApp statuses, TikTok) | ✅ | Fixed in 1.0.1; tested on the phone |
-| **Stability** | 🧪 | App freezes and restarts fixed in 1.0.1; tested on a single phone. [Details](#download) |
+| **Stability** | 🧪 | App freezes and restarts fixed in 1.0.1; tested on a single phone. It restarted once in 1.0.2; see the [known issues](docs/releases/1.0.2.md#known-issues) |
 
 ## Is my phone compatible?
 
@@ -103,8 +103,7 @@ Check yours in **Settings › About phone › Model number**. The installer also
 
 **Spidey-ROM 1.0.2 beta** for the SM-G990E • 6.47 GB • [Release notes](docs/releases/1.0.2.md)
 
-> [!NOTE]
-> The 1.0.2 ZIP is being uploaded; its link will be here soon. Until then, you can use [1.0.1](https://gofile.io/d/MQhZKgF4) ([notes and SHA-256](docs/releases/1.0.1.md)).
+<p align="center"><a href="https://gofile.io/d/g4fZ9LzY"><img src="https://img.shields.io/badge/Download-1.0.2_beta-e11d2e?style=for-the-badge&logo=android&logoColor=white" height="42" alt="Download Spidey-ROM 1.0.2"/></a></p>
 
 | File | `Spidey-ROM_1.0.2_20261224_r9s.zip` |
 |---|---|
@@ -124,6 +123,32 @@ What 1.0.1 fixed is in its [release notes](docs/releases/1.0.1.md).
 > **Still on 1.0.0? Install 1.0.2 on top, without formatting.** 1.0.0 was withdrawn: apps can stop opening, the phone can restart on its own and, with a screen lock set, your data does not open after a restart. The data is not damaged. Back up what you can first.
 
 <p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Thread-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="XDA thread"/></a></p>
+
+## Changelog
+
+<details open>
+<summary><b>1.0.2 beta (2026-12-24)</b></summary>
+
+- New: Audio Eraser for the sound of other apps (YouTube, Instagram, TikTok and more), in the quick panel while a video plays. It runs on the processor, so it can stutter or warm the phone
+- Fixed: the Samsung Camera app asked the front camera for a photo size it does not have, and both cameras went black
+- Fixed: Android 17 blocked the model change used by Google Photos, Play Integrity and the games options. Whether Google Photos gives unlimited storage still depends on Google
+
+</details>
+
+<details>
+<summary><b>1.0.1 beta (2026-12-22)</b></summary>
+
+- Fixed: with a screen lock set, the data did not open after a restart
+- Fixed: apps stopped opening, and the system froze and restarted on its own
+- Fixed: video inside apps repeated its first frames while the audio went on
+- Security: 1.0.0 was a test build with USB debugging on and no authorisation prompt. This one uses Samsung's original values
+- Less system logging, as in the original firmware
+- Removed the UN1CA Updates link from Settings
+- The ZIP is signed
+
+</details>
+
+**1.0.0 beta** was withdrawn; its [notes](docs/releases/1.0.0.md) explain why.
 
 ## Install
 
