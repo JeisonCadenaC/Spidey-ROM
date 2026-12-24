@@ -121,11 +121,29 @@
   siempre sin `--debug`. Comprobarlo en los `build.prop` antes de publicar.
 - ADB no responde con la pantalla apagada: el teléfono está dormido, no colgado.
 
+## Cambios de la 1.0.2
+
+- **Cámara negra:** `camera-feature.xml` venía del S24 FE y pedía a la cámara frontal 3024x2268, que el sensor del S21 FE no
+  ofrece (`secondPicCbImgSize ... is not available`). La app la reabre siempre y por eso la trasera también sale negra.
+  `target/r9s/camera/camera-feature.xml` usa los tamaños que anuncia el HAL y quita 50 MP, 8K y otros modos que no existen.
+  Duda: los modos frontales 21:9 siguen con foto de 4000x1716, que no está en la lista de esa cámara.
+- **Google Fotos, Play Integrity, juegos:** Android 17 impide cambiar campos `static final` por reflexión a las apps con SDK 37
+  (`Cannot set public static final field`). `unica/patches/build_fields` les quita `final` a los 13 campos que usan esos módulos.
+- **Borrador de audio en vivo:** faltaba `voice_boost` en `SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION` y, sobre todo,
+  `SEC_FLOATING_FEATURE_AUDIO_CONFIG_MULTISOURCE_SEPARATOR`: SystemUI (`QpRune.QUICK_DYNAMIC_TILE_AUDIO_ERASER`) exige que no esté
+  vacía y `AI_VERSION` >= 20261. `paradigm` se la saltaba cuando el firmware de origen ya trae las librerías. También la leen
+  Galería, el reproductor de video, el asistente de llamadas y Ajustes. El botón pide cuenta Samsung y no sale con UHQ activo.
+- Esta versión no se compiló desde cero: se cambiaron 4 archivos de `system` en el ZIP de la 1.0.1 y se rehízo la partición
+  (mismas opciones de EROFS, firma AVB con la clave de prueba, sin FEC). Con el proyecto se obtienen los mismos cambios.
+- **Rodear para buscar:** el gesto y la captura funcionan; se para la app de Google (17.86.10), cuyo hilo principal no sigue
+  después de `Attempting to read proto before initialized, please don't deadlock!`. Causa sin confirmar.
+- **Capturas en Instagram:** el aviso del sistema está bloqueado, pero Instagram tiene un detector propio
+  (`NonBlockingScreenshotDetectorImpl`). Probable vía: el permiso de fotos. Sin confirmar.
+
 ## Pendiente de investigar
 
 - `system_server_watchdog` el 2026-12-22 a las 01:31 (aviso previo a las 01:30:17), con la ROM anterior a la animación.
-- Un proceso nativo deja un `SYSTEM_TOMBSTONE` en cada arranque (01:22:10 y 01:42:26).
-  Ambos se leen con `adb shell dumpsys dropbox --print system_server_watchdog` (o `SYSTEM_TOMBSTONE`).
+- Se leen con `adb shell dumpsys dropbox --print system_server_watchdog`. Desde la 1.0.1 no hay ninguno, ni `SYSTEM_TOMBSTONE`.
 - OrangeFox tuvo un fallo de kernel (`KPON`) a mitad de una instalación; el reintento terminó bien. Comparar siempre el
   SHA-256 de la partición antes de reiniciar.
 

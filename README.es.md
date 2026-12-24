@@ -15,7 +15,7 @@
 Spidey-ROM le da una nueva vida al Galaxy S21 FE Exynos: **One UI 9 con Android 17**, Now Brief, Galaxy AI y decenas de opciones extra, en un teléfono que salió en 2022.
 
 > [!WARNING]
-> **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. Si tienes la 1.0.0, [actualiza a la 1.0.1](#descarga): la primera versión tenía un fallo grave.
+> **Experimental.** Se ha probado en un solo teléfono y durante poco tiempo. Tendrá fallos; todavía no la uses en tu teléfono de todos los días. Si tienes una versión anterior, [actualiza a la 1.0.2](#descarga).
 
 ## Galaxy AI
 
@@ -25,7 +25,7 @@ La IA es el corazón de esta ROM. Estas son las funciones que incluye:
 <tr>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/brief.svg" width="72" alt=""/><br/><b>Now Brief</b> ✅<br/><sub>Tu día de un vistazo: clima, calendario y sugerencias, de la mañana a la noche.</sub></td>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/photo.svg" width="72" alt=""/><br/><b>Asistente de fotos</b> 🧪<br/><sub>Borra personas y objetos, quita sombras y reflejos, y mueve cosas dentro de una foto.</sub></td>
-<td align="center" valign="top" width="33%"><img src="readme-res/icons/audio.svg" width="72" alt=""/><br/><b>Borrador de audio</b> 🧪<br/><sub>Baja el viento, la gente o el ruido de fondo de tus videos.</sub></td>
+<td align="center" valign="top" width="33%"><img src="readme-res/icons/audio.svg" width="72" alt=""/><br/><b>Borrador de audio</b> ✅<br/><sub>Baja el ruido y deja las voces, en vivo, en YouTube, Instagram o TikTok. Puede dar tirones.</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><img src="readme-res/icons/translate.svg" width="72" alt=""/><br/><b>Intérprete</b> 🧪<br/><sub>Dos personas, dos idiomas y una conversación traducida al momento.</sub></td>
@@ -81,12 +81,14 @@ También tiene una animación de apagado a juego (falta probarla), el icono de l
 | **NFC** | ✅ | Enciende sin cierres; falta probar pagos |
 | **Now Brief** | ✅ | Funciona |
 | **Animación de arranque** | ✅ | Funciona |
-| **Cámaras** | 🧪 | Detecta las 4; falta probar fotos y video |
+| **Cámaras** | ✅ | Funcionan: fotos y video, frontal y trasera |
+| **Borrador de audio en otras apps** | ✅ | Funciona, con algunos tirones |
+| **Rodear para buscar** | ✅ | Funciona |
 | **Huella** | 🧪 | Sensor detectado; falta probar el registro |
 | **Llamadas, SMS y datos móviles** | 🧪 | Detecta el módem y las dos ranuras; falta probar con una SIM |
 | **Datos tras reiniciar con PIN** | ✅ | Corregido; probado en el teléfono en dos reinicios |
 | **Video dentro de las apps** (estados de WhatsApp, TikTok) | ✅ | Corregido en la 1.0.1; probado en el teléfono |
-| **Estabilidad** | 🧪 | Arreglo de los congelamientos instalado; seguimos probándolo. [Más detalles](#descarga) |
+| **Estabilidad** | 🧪 | Congelamientos y reinicios corregidos en la 1.0.1; probada en un solo teléfono. [Más detalles](#descarga) |
 
 ## ¿Mi teléfono es compatible?
 
@@ -99,25 +101,27 @@ Mira el tuyo en **Ajustes › Acerca del teléfono › Número de modelo**. El i
 
 ## Descarga
 
-**Spidey-ROM 1.0.1 beta** para el SM-G990E • 6,53 GB • [Notas de la versión](docs/releases/1.0.1.es.md)
+**Spidey-ROM 1.0.2 beta** para el SM-G990E • 6,47 GB • [Notas de la versión](docs/releases/1.0.2.es.md)
 
-<p align="center"><a href="https://gofile.io/d/MQhZKgF4"><img src="https://img.shields.io/badge/Descargar-1.0.1_beta-e11d2e?style=for-the-badge&logo=android&logoColor=white" height="42" alt="Descargar Spidey-ROM 1.0.1"/></a></p>
+> [!NOTE]
+> El ZIP de la 1.0.2 se está subiendo; el enlace estará aquí pronto. Mientras tanto, puedes usar la [1.0.1](https://gofile.io/d/MQhZKgF4) ([notas y SHA-256](docs/releases/1.0.1.es.md)).
 
-| Archivo | `Spidey-ROM_1.0.1_20261222_r9s.zip` |
+| Archivo | `Spidey-ROM_1.0.2_20261224_r9s.zip` |
 |---|---|
-| **SHA-256** | `355304ebd50fd179d61aaa734c0bda57f74e855d020f3157aa79c0e7d307fa27` |
+| **SHA-256** | `dcb697b6382ff6dfd8cbb545c9d205a4fab8880a98b306cc5679d581e82cbc86` |
 
-Compara el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0.1_20261222_r9s.zip`.
+Compara el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0.2_20261224_r9s.zip`.
 
-**Qué corrige la 1.0.1**
+**Qué trae la 1.0.2**
 
-- **Datos que no se abrían al reiniciar con PIN:** corregido y probado en el teléfono. La ROM le enviaba al servicio de almacenamiento una ficha extra que la versión del S24 FE rechaza, así que nunca llegaba a probar la clave.
-- **Video que se repetía dentro de las apps:** corregido y probado en el teléfono.
-- **Apps que dejaban de abrirse y reinicios:** arreglo incluido, seguimos probándolo. La forma nueva de Android 17 de iniciar algunos procesos consulta tres permisos que no existen en el kernel 5.4.
-- **Depuración USB:** ahora pide autorización, como en el firmware original.
+- **Borrador de audio en vivo:** baja el ruido en otras apps desde el panel rápido, mientras suena un video. Solo sale en las apps de la lista de Samsung y con la cuenta Samsung iniciada.
+- **Cámaras en negro:** corregido. La app Cámara le pedía a la frontal un tamaño de foto que el S21 FE no tiene.
+- **Google Fotos, Play Integrity y juegos:** Android 17 bloqueaba el cambio de modelo que usan estas opciones. El espacio ilimitado de Google Fotos sigue dependiendo de Google.
+
+Lo que corrigió la 1.0.1 está en sus [notas](docs/releases/1.0.1.es.md).
 
 > [!WARNING]
-> **¿Sigues en la 1.0.0? Instala la 1.0.1 encima, sin formatear.** La 1.0.0 se retiró: las apps pueden dejar de abrirse, el teléfono puede reiniciarse solo y, con bloqueo de pantalla, tus datos no se abren al reiniciar. Los datos no se dañan. Antes, copia lo que puedas.
+> **¿Sigues en la 1.0.0? Instala la 1.0.2 encima, sin formatear.** La 1.0.0 se retiró: las apps pueden dejar de abrirse, el teléfono puede reiniciarse solo y, con bloqueo de pantalla, tus datos no se abren al reiniciar. Los datos no se dañan. Antes, copia lo que puedas.
 
 <p align="center"><a href="https://xdaforums.com/t/rom-17-g990e-spidey-rom-1-0-0-beta-one-ui-9-for-galaxy-s21-fe-5g-exynos.4814091/"><img src="https://img.shields.io/badge/XDA-Hilo-f59812?style=for-the-badge&logo=xdadevelopers&logoColor=white" height="42" alt="Hilo en XDA"/></a></p>
 
@@ -137,7 +141,7 @@ Compara el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0.1
 **Pasos**
 
 1. Entra al recovery e instala el ZIP.
-2. Si vienes de Spidey-ROM 1.0.0, no formatees. Si vienes de otra ROM o de la original: **Format Data**. Esto borra todo el contenido del teléfono.
+2. Si vienes de Spidey-ROM 1.0.0 o 1.0.1, no formatees. Si vienes de otra ROM o de la original: **Format Data**. Esto borra todo el contenido del teléfono.
 3. Reinicia. El primer arranque tarda unos minutos; deja trabajar a la araña.
 
 > [!IMPORTANT]
@@ -147,7 +151,7 @@ Compara el SHA-256 antes de instalar. En Windows: `Get-FileHash Spidey-ROM_1.0.1
 
 <details>
 <summary><b>¿Dónde la descargo?</b></summary>
-<br/>En la sección <a href="#descarga">Descarga</a>. La versión actual es la 1.0.1 beta; la 1.0.0 se retiró por un fallo grave.
+<br/>En la sección <a href="#descarga">Descarga</a>. La versión actual es la 1.0.2 beta; la 1.0.0 se retiró por un fallo grave.
 </details>
 
 <details>

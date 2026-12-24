@@ -1,0 +1,4 @@
+id=build_fields
+name=Writable Build fields
+author=JeisonCadenaC
+description=Lets the ROM hooks change the model seen by an app on Android 17.
