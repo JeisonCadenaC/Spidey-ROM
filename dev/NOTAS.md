@@ -137,8 +137,18 @@
   (mismas opciones de EROFS, firma AVB con la clave de prueba, sin FEC). Con el proyecto se obtienen los mismos cambios.
 - **Rodear para buscar:** el gesto y la captura funcionan; se para la app de Google (17.86.10), cuyo hilo principal no sigue
   después de `Attempting to read proto before initialized, please don't deadlock!`. Causa sin confirmar.
-- **Capturas en Instagram:** el aviso del sistema está bloqueado, pero Instagram tiene un detector propio
-  (`NonBlockingScreenshotDetectorImpl`). Probable vía: el permiso de fotos. Sin confirmar.
+- **Capturas en Instagram:** no es detección, es bloqueo. `unica_secure_ss` solo quita `FLAG_SECURE` de las ventanas, pero
+  Instagram protege el `SurfaceView` donde muestra la foto o el video, y `WmScreenshotController.screenshot` devuelve
+  `Failed to take screenshot with contains secure layers`. Lo corrige `0006-Capture-secure-layers-when-secure-windows-are-disabled.patch`
+  (entra en la 1.0.3). Probado en el teléfono el 2026-12-24: la captura sale. No cubre la grabación de pantalla ni el contenido con DRM.
+
+## Para la 1.0.3
+
+- Capturas de contenido protegido dentro de las apps (parche `0006` de `services.jar`), probado. Al publicar, quitar de los fallos
+  conocidos la línea de las capturas en Instagram (notas de la versión y XDA).
+- Para probar un cambio en `system` no hace falta el ZIP completo: se rehace la partición con el mismo número de bloques y se
+  instala un ZIP que solo escribe los que cambian (48 MB, 13 s), comprobando la partición antes y después. Si se monta con
+  overlay, la carpeta raíz necesita su etiqueta `u:object_r:rootfs:s0`; sin ella puede no arrancar.
 
 ## Pendiente de investigar
 
